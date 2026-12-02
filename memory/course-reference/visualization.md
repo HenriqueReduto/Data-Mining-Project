@@ -1,5 +1,7 @@
 # Visualization code patterns
 
+Current course-source update: see [the 2026-12-02 supplement](course-update-2026-12-02.md) for newly available lab/PDF evidence, SOM normalization/identity caveats and exact source locations. Existing P1/P2 citations remain historical where archives are absent.
+
 Use this reference for charts in exploration and later model interpretation. Resolve source IDs and zero-based cell indexes through the [core baseline](../course-baseline.md). Read actual source cells before adapting a chart. Plotting packages and user-kernel execution need verification before promising rendered results.
 
 ## Plotting setup and teaching sequence

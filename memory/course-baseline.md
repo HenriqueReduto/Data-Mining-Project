@@ -2,6 +2,10 @@
 
 Reviewed on 2026-11-12 from source and explanatory cells of all 12 supplied notebooks inside four lab ZIPs. The user confirmed this expanded guide after a grilling interview. Source review establishes demonstrated patterns. Execution and compatibility need checks in the selected environment.
 
+## Current source update (2026-12-02)
+
+Read [the new course-source supplement](course-reference/course-update-2026-12-02.md) before modelling or applying new course code. It inventories three PDFs and nine currently available notebook sources: restored Practical 3/4 and new Practical 5. The 2026-11-12 review below is historical; Practical 1/2 sources remain unavailable here. The current material demonstrates SOMPY training, prototype clustering/BMU mapping, and perspective joins; the lecture supports z-scores, QE/TE, external overlays and spectral clustering. DBSCAN is mentioned in Clustering I but is not implemented in these supplied labs. Coverage is not a mandatory-method list.
+
 ## Read the relevant branch
 
 Before proposing or reviewing notebook code, read this core guide, the applicable reference, and its relevant source lab cells.
@@ -83,6 +87,7 @@ Explain a departure when it changes syntax, behavior, reproducibility, or interp
 | Practical 2 | Copies, types, duplicates, missingness alternatives, replacements, outlier investigation, derived values, get_dummies, MinMax scaling, and correlations |
 | Practical 3 | Transaction preparation, indicator aggregation, loops/lambda/set operations, Apriori, and association-rule evaluation |
 | Practical 4 | K-means, inertia/elbow, SciPy linkage/dendrogram, original-unit profiles and centroids, KModes, and KPrototypes |
+| Practical 5 (added 2026-12-02) | SOMPY, map preparation/build/training, U-matrix/component planes, prototype clustering, BMU mapping, profiles and joining perspectives |
 
 The notebook sources provide simplified examples. P4S Markdown cells 2 and 53 explicitly discuss limitations. Use the assignment and project brief for final evaluation, stability, robustness, and educational interpretation requirements. See the modelling reference for methods absent from these notebook sources and how to introduce extensions.
 
@@ -98,11 +103,18 @@ References use source IDs below followed by zero-based cell indexes, such as `P1
 | P2 | `Practical 2 - Data Preprocessing.zip` | `Practical 2 - Data Preprocessing/1- Data Preprocessing/Data_Preprocessing.ipynb` | 143 |
 | P2E | `Practical 2 - Data Preprocessing.zip` | `Practical 2 - Data Preprocessing/2 - Application Exercise/Data Preprocessing - Exercise.ipynb` | 28 |
 | P2S | `Practical 2 - Data Preprocessing.zip` | `Practical 2 - Data Preprocessing/2 - Application Exercise/Data_Preprocessing_Exercise_solved.ipynb` | 59 |
-| P3 | `Practical 3 - Association Rules.zip` | `Practical 3 - Association Rules/1 - Association Rules/Association Rules.ipynb` | 78 |
-| P3E | `Practical 3 - Association Rules.zip` | `Practical 3 - Association Rules/2 - Application Exercise/Association Rules - Exercise.ipynb` | 30 |
-| P3S | `Practical 3 - Association Rules.zip` | `Practical 3 - Association Rules/2 - Application Exercise/Association Rules - Exercise_solved.ipynb` | 32 |
+| P3 | `Practical 3 - Association Rules (1).zip` | `Practical 3 - Association Rules/1 - Association Rules/Association Rules.ipynb` | 78 |
+| P3E | `Practical 3 - Association Rules (1).zip` | `Practical 3 - Association Rules/2 - Application Exercise/Association Rules - Exercise.ipynb` | 30 |
+| P3S | `Practical 3 - Association Rules (1).zip` | `Practical 3 - Association Rules/2 - Application Exercise/Association Rules - Exercise_solved.ipynb` | 32 |
 | P4 | `Practical 4 - KMeans.zip` | `KMeans/K_Means.ipynb` | 93 |
 | P4E | `Practical 4 - KMeans.zip` | `Application Exercise/Application_Exercise.ipynb` | 29 |
 | P4S | `Practical 4 - KMeans.zip` | `Application Exercise/Application_Exercise_solved.ipynb` | 54 |
 
-The two lab PDFs are available reference material. This expanded baseline derives from the notebook sources.
+The original two-PDF availability statement is historical. The three newly supplied lecture PDFs and their physical-page references are inventoried in the 2026-12-02 supplement. Current restored P3/P4 sources were reinspected and the cited cell indexes checked; this does not verify byte identity with the absent earlier archives.
+
+| ID | ZIP under labs/ | Exact notebook member | Cells |
+| --- | --- | --- | ---: |
+| P5 | `Practical 5 - SOM.zip` | `SOM/SOM.ipynb` | 110 |
+| P5E | `Practical 5 - SOM.zip` | `Application Exercise/Application Exercise.ipynb` | 41 |
+| P5S | `Practical 5 - SOM.zip` | `Application Exercise/Application Exercise_solved.ipynb` | 65 |
+

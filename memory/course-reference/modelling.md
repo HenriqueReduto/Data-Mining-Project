@@ -2,6 +2,10 @@
 
 Use this reference when the project reaches model preparation, fitting, evaluation, and profiles. The [core baseline](../course-baseline.md) resolves source IDs and zero-based indexes. Current features, transformations, cluster counts, and comparison methods require an explicit project decision. The patterns here support teaching and review.
 
+## New course sources (2026-12-02)
+
+Read [the current source supplement](course-update-2026-12-02.md) for restored P3/P4 citations, the new P5 SOMPY workflow, lecture-supported QE/TE and z-scores, school overlays, RFM applicability and spectral clustering. This update changes the historical extension boundary below. P5 cells 34?42 build/train; 46?61 visualize/project; 67?84 map prototype clusters to original-value profiles. Never run its installation cells automatically or let SOMPY internal normalization silently change categorical weighting.
+
 ## Prepare features and retain identities
 
 Lab evidence is P4 cells 13–17, 79–84 and P4S cells 13–19. The source selects explicit feature lists, creates copies, checks correlation, and scales selected numeric measurements.
@@ -103,7 +107,7 @@ Explain lambda expressions, `.explode`, joins, and set operations when those tas
 
 ## Extensions and validation gaps
 
-Inspection of the 12 notebook sources found no demonstrated DBSCAN, SOM, PCA, Gower distance, StandardScaler, RobustScaler, silhouette, adjusted Rand index, resampling stability, Pipeline, SimpleImputer, KNNImputer, or OneHotEncoder workflow. This statement covers notebook sources only. It does not establish what the PDFs or other course material cover.
+The historical 2026-11-12 review of 12 notebooks did not include Practical 5. The 2026-12-02 sources now demonstrate SOMPY, PCA initialization and prototype/BMU clustering; the SOM lecture teaches z-score preparation, QE/TE and spectral clustering and names MiniSom. Clustering I page 25 names DBSCAN as density-based, but the supplied labs do not demonstrate its implementation. Gower distance, RobustScaler, silhouette, adjusted Rand index, resampling stability, Pipeline, SimpleImputer, KNNImputer and OneHotEncoder workflows remain extensions relative to the available notebook sources. Read the supplement for exact evidence and avoid equating a lecture mention with a verified API implementation or mandatory deliverable.
 
 When extending the labs, explain purpose, syntax, inputs, outputs, package/version requirements, and validation. Consult current primary documentation for exact APIs before implementation. Historical project experiment results in `prior-experiments.md` require code verification before adoption. Numeric scores from different encoded feature spaces need contextual interpretation.
 

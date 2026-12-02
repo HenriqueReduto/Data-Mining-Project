@@ -1,5 +1,7 @@
 # Exploration code patterns
 
+Current course-source update: see [the 2026-12-02 supplement](course-update-2026-12-02.md) for newly available lab/PDF evidence, SOM normalization/identity caveats and exact source locations. Existing P1/P2 citations remain historical where archives are absent.
+
 Use this reference when proposing or reviewing exploration cells. Read the [core baseline](../course-baseline.md) for teaching rules and the exact source map. Citations such as P1 cells 42 refer to zero-based indexes in that map. Examples below adapt the lab patterns to the student dataset. They are independent teaching steps, with a short Markdown cell placed above each code cell in the notebook.
 
 ## Load and establish dimensions

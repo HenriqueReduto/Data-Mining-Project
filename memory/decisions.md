@@ -2,6 +2,25 @@
 
 Entries are current unless marked otherwise. Setup entries are dated 2026-11-10; later decisions carry explicit dates. Evidence is the user's decisions and inspected source files where specified.
 
+## Replace family size with combined alcohol rating in Henrique notebook
+- Date/status: 2026-12-02; explicitly requested by the user, superseding famsize inclusion for this notebook.
+- Decision: total_alc = Dalc + Walc replaces famsize among clustering features; activities remains included. Dalc and Walc remain unchanged and appear separately in original-unit profiles.
+- Interpretation: Sum of two ordinal ratings with equal weighting, not a measured quantity or validated consumption scale. Distinct weekday/weekend patterns can share the same sum.
+- Working notebook: notebooks/clustering/henrique_school_differences.ipynb. No changes to prepared CSV or other students' notebooks.
+
+## Expanded features for Henrique's school comparison
+- Date/status: 2026-12-02; user explicitly requested notebook revision to add activities and famsize.
+- Features: G3, studytime, failures, absences, traveltime, famsize, activities. School remains a profiling/comparison label.
+- Implementation: StandardScaler for the six numerical features; full unscaled one-hot activities indicators preserve yes/no/Unknown without ranking. This encoding and relative weighting are provisional implementation choices, not a user-selected final methodology. Different activity responses contribute squared distance 2; rare Unknown indicators are not individually standardized.
+- Evidence: Current prepared CSV has 649 rows, activities no=320, yes=298, Unknown=31; famsize is complete with positive values 1?9. No new imputations or family-size corrections were applied. Existing prepared corrections are not thereby validated or finally approved.
+- Preservation: Five-feature executed baseline archived at notebooks/reference/henrique_school_differences_five_feature_baseline.ipynb. Revised working notebook outputs cleared to prevent reuse of obsolete results.
+
+## Refresh agent guidance from newly supplied course files
+- Date/status: 2026-12-02; explicitly requested by the user.
+- Scope: Preserve three ZIPs in labs/ and three PDFs under docs/references/private/course/; update AGENTS, baseline, task references and memory index using source inspection, not executing exercises.
+- Evidence: All six source-copy SHA-256 checks passed; three ZIP CRC checks passed; nine notebook sources parsed; 225 PDF pages text-extracted with representative diagrams visually checked. Exact references and hashes are in course-reference/course-update-2026-12-02.md.
+- Consequence: Practical 5 SOMPY and lecture-supported spectral clustering/z-scores/QE/TE replace the prior lack-of-source claims. Mandatory project algorithms and final SOM implementation are not established solely by coverage. No dependency installations or analysis notebook changes authorized by this source update.
+
 ## Explain code blocks with concise stage comments
 - Date/status: 2026-11-24; confirmed user preference.
 - Evidence: The user requested direct comments explaining code blocks in a few words, clarified that larger blocks should explain more, then explicitly requested applying this preference to AGENTS.md and memory for future coding.

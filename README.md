@@ -18,6 +18,12 @@ New family-size retention variants (17 November): [exploration](notebooks/aitest
 
 The two `aitest/` notebooks are reviewable experimental drafts. Family-size exclusion and several imputation and modelling choices remain provisional. Their location does not establish final submission status.
 
+## Course sources updated on 2 December 2026
+
+The six newly supplied course files are preserved byte-for-byte: Practical 3, 4 and 5 ZIPs in `labs/`, and association-rules/RFM, Clustering I and SOM lecture PDFs in `docs/references/private/course/`. These folders remain ignored; no tracking exception was introduced.
+
+Read [the verified course-source supplement](memory/course-reference/course-update-2026-12-02.md) for hashes, nine exact notebook members, zero-based cell indexes, physical PDF pages and project adaptations. It documents the Practical 5 SOMPY baseline, lecture-supported z-scores/QE/TE/overlays, spectral clustering coverage and RFM limitations. Course examples do not select project settings or authorize installing/downgrading packages. ZIP CRC/JSON, preservation hashes and representative PDF renders were checked; course notebooks were not executed. Source availability statements elsewhere in this README describe older inspections; Practical 1/2 archives and experiment-history memory remain missing.
+
 ## Running the notebooks
 
 Open the project root in VS Code and select the intended Python kernel. The notebook paths currently assume the kernel working directory is `D:\IMS\Data Mining Project\notebooks`, including the drafts stored under `notebooks/aitest/`.

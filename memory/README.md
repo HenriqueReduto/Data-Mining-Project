@@ -3,10 +3,11 @@
 Read entries relevant to the active task and verify potentially stale claims against current files.
 
 - `decisions.md`: confirmed choices, reasons, scope, and evidence.
-- `course-baseline.md`: core agent coding and teaching guide, including the confirmed brief-purpose/stage-comment style, source citation convention, and exact index of all 12 lab notebooks. Read its relevant task reference before proposing notebook code.
+- `course-baseline.md`: core agent coding and teaching guide, including the confirmed brief-purpose/stage-comment style, source citation convention, and historical 12-notebook index and the new Practical 5 additions. Read its relevant task reference before proposing notebook code.
 - `course-reference/exploration.md`: loading, selection, summaries, missingness, and grouped/categorical comparisons.
 - `course-reference/preprocessing.md`: duplicates, approved filling, types, encoding, scaling, and dataset handoff checks.
 - `course-reference/visualization.md`: distributions, categorical plots, relationships, heatmaps, subplot loops, and rendered-output checks.
+- `course-reference/course-update-2026-12-02.md`: verified inventory/hashes of six new sources, exact nine-notebook member/cell map, lecture page references, SOMPY baseline, spectral coverage and adaptation cautions. Read before applying the new course material.
 - `course-reference/modelling.md`: feature preparation, explicit fitting, candidate comparisons, profiles, and extensions beyond the labs.
 - `data-audit.md`: verified starting data/notebook findings and unresolved cleaning hypotheses; consult before data loading or preprocessing.
 

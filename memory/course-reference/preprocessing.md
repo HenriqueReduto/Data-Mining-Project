@@ -1,5 +1,7 @@
 # Preprocessing code patterns
 
+Current course-source update: see [the 2026-12-02 supplement](course-update-2026-12-02.md) for newly available lab/PDF evidence, SOM normalization/identity caveats and exact source locations. Existing P1/P2 citations remain historical where archives are absent.
+
 Use this reference in `data_preprocessing.ipynb`. Read the [core baseline](../course-baseline.md), current [decisions](../decisions.md), and [data audit](../data-audit.md) first. Source IDs and cell indexes resolve through the core baseline. Each example is a separate teaching step. Place purpose and assumption Markdown above code.
 
 ## Create a working copy
