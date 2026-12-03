@@ -6,6 +6,10 @@ Reviewed on 2026-11-12 from source and explanatory cells of all 12 supplied note
 
 Read [the new course-source supplement](course-reference/course-update-2026-12-02.md) before modelling or applying new course code. It inventories three PDFs and nine currently available notebook sources: restored Practical 3/4 and new Practical 5. The 2026-11-12 review below is historical; Practical 1/2 sources remain unavailable here. The current material demonstrates SOMPY training, prototype clustering/BMU mapping, and perspective joins; the lecture supports z-scores, QE/TE, external overlays and spectral clustering. DBSCAN is mentioned in Clustering I but is not implemented in these supplied labs. Coverage is not a mandatory-method list.
 
+## Final class added (2026-12-02)
+
+Read [density-based and soft clustering](course-reference/density-soft-final-class.md), source ID DENSITY-SOFT, for the last user-supplied lecture (112 physical PDF pages). It explicitly teaches DBSCAN, HDBSCAN, Fuzzy C-means, GMM/EM, covariance choices, BIC, silhouette, Calinski-Harabasz, Davies-Bouldin, DBCV, ARI and bootstrap stability. This supersedes older lecture-evidence gaps while leaving notebook-specific patterns and source availability limitations intact. DBSCAN and numerical-only GMM already address the user's requested density/soft categories; additional taught methods are not automatically mandatory. No analysis notebook changes are part of this source refresh.
+
 ## Read the relevant branch
 
 Before proposing or reviewing notebook code, read this core guide, the applicable reference, and its relevant source lab cells.

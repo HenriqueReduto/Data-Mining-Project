@@ -8,6 +8,7 @@ Read entries relevant to the active task and verify potentially stale claims aga
 - `course-reference/preprocessing.md`: duplicates, approved filling, types, encoding, scaling, and dataset handoff checks.
 - `course-reference/visualization.md`: distributions, categorical plots, relationships, heatmaps, subplot loops, and rendered-output checks.
 - `course-reference/course-update-2026-12-02.md`: verified inventory/hashes of six new sources, exact nine-notebook member/cell map, lecture page references, SOMPY baseline, spectral coverage and adaptation cautions. Read before applying the new course material.
+- `course-reference/density-soft-final-class.md`: last lecture, exact physical page map for DBSCAN/HDBSCAN, FCM, GMM/EM/BIC, method-dependent validation and resampling stability; read before model selection.
 - `course-reference/modelling.md`: feature preparation, explicit fitting, candidate comparisons, profiles, and extensions beyond the labs.
 - `data-audit.md`: verified starting data/notebook findings and unresolved cleaning hypotheses; consult before data loading or preprocessing.
 

@@ -2,6 +2,10 @@
 
 Read this supplement with [the core baseline](../course-baseline.md) and [modelling patterns](modelling.md). It updates the historical evidence boundary; it does not prescribe project settings.
 
+## Final-class addendum
+
+The user subsequently supplied the last lecture, DMI_Density_and_Soft_Clustering_2627.pdf (112 pages). Read [the final-class guide](density-soft-final-class.md) for verified density/soft methods and evaluation. The original six-file/three-PDF inventory below remains the earlier batch; there are now seven preserved sources including four PDFs. Claims below about limited DBSCAN mention or absent lecture coverage are historical and superseded where the final-class guide provides direct evidence. Existing notebook-specific citations still apply.
+
 ## Scope and evidence
 
 The user supplied six files from Downloads and explicitly requested updating agent guidance. Sources were copied byte-for-byte, SHA-256 checked, all three ZIPs passed CRC checks, all nine notebook JSON documents were parsed and their source cells inspected, and text was extracted from all 225 PDF pages. Representative pages were rendered and visually inspected; this is not full visual review or notebook execution. No packages were installed, no source notebooks executed, and no project analysis notebooks changed by this update.
@@ -93,5 +97,9 @@ SOM-LECTURE pages 70?80 cover the similarity graph, Laplacian, eigenvectors and 
 
 - Currently available: Practical 3, 4 and 5 archives (nine notebooks), plus the three new PDFs. Historical Practical 1 and 2 archives, prior-experiments.md and protected original datamining1 notebooks remain absent unless a later inspection finds them. Do not recreate missing history from inference.
 - The new sources supersede claims that there is no available SOM lab, z-score lecture support, QE/TE teaching, spectral-clustering teaching or DBSCAN mention. They do not establish that every method is compulsory, validate earlier experimental results, authorize installations, or choose project hyperparameters.
-- The interrupted prior task (DBSCAN conclusion and start SOM in Henrique's notebook) is still pending. This source update does not modify analysis notebooks. Resume it using this reference, explain any implementation differences, and verify environment prerequisites before prescribing setup.
+- Historical next action at the first source update: add DBSCAN conclusion and start SOM. Those steps were subsequently completed, including an approved MiniSom adaptation; GMM was also added. Resume from PLAN.md rather than this historical next-action note.
 
+
+## SOMPY API adaptation checked on 2026-12-02
+
+Upstream sompy/sompy.py was inspected while starting Henrique's SOM. `SOMFactory.build(normalization=None)` disables additional normalization, but `project_data` and `cluster` wrappers dereference the normalizer without a None guard. For an already prepared matrix, use explicit nearest-prototype BMU lookup and explicit downstream prototype clustering rather than those wrappers. The inspected `calculate_quantization_error` uses mean absolute component error, unlike the lecture's mean Euclidean BMU distance; calculate and label the intended metric explicitly. This is source-level API evidence, not execution compatibility of any installed release. That SOMPY proposal was later replaced with user-approved MiniSom 2.3.6 and validated in a separate fresh Anaconda kernel. Keep this paragraph as source-API evidence, not the current implementation status.

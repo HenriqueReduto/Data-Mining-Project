@@ -24,6 +24,10 @@ The six newly supplied course files are preserved byte-for-byte: Practical 3, 4 
 
 Read [the verified course-source supplement](memory/course-reference/course-update-2026-12-02.md) for hashes, nine exact notebook members, zero-based cell indexes, physical PDF pages and project adaptations. It documents the Practical 5 SOMPY baseline, lecture-supported z-scores/QE/TE/overlays, spectral clustering coverage and RFM limitations. Course examples do not select project settings or authorize installing/downgrading packages. ZIP CRC/JSON, preservation hashes and representative PDF renders were checked; course notebooks were not executed. Source availability statements elsewhere in this README describe older inspections; Practical 1/2 archives and experiment-history memory remain missing.
 
+### Final class: density-based and soft clustering
+
+The user supplied `DMI_Density_and_Soft_Clustering_2627.pdf` as the last class. Its unchanged, hash-verified copy is in `docs/references/private/course/` (112 pages). Read [the final-class agent reference](memory/course-reference/density-soft-final-class.md) for density/soft methods, GMM versus FCM, BIC, silhouette limitations, density validation and resampling stability. This brings the source inventory to four lecture PDFs and three ZIP archives. Course coverage is distinct from mandatory project requirements. No experiments or installations were performed during this documentation update.
+
 ## Running the notebooks
 
 Open the project root in VS Code and select the intended Python kernel. The notebook paths currently assume the kernel working directory is `D:\IMS\Data Mining Project\notebooks`, including the drafts stored under `notebooks/aitest/`.
@@ -79,6 +83,12 @@ The recorded user notebook environment used Python 3.14.10 and pandas 3.1.1. The
 On 14 November, the standalone preprocessing draft passed all 13 code cells in a fresh assistant IPython namespace. Checks covered row alignment, preserved observations, completeness, raw-data integrity and CSV export/reload. The modelling draft passed all 19 code cells with saved outputs, and its four generated figures were visually inspected. Both PDFs were rendered and visually checked.
 
 These checks precede the notebooks' relocation to `notebooks/aitest/`. A fresh top-to-bottom run in the selected VS Code kernel remains pending. The project has no consolidated dependency manifest or verified automated analysis test suite. An interactive dashboard has yet to be implemented.
+
+### Henrique school-comparison SOM environment (2 December 2026)
+
+The user approved installing MiniSom 2.3.6 in `C:/Users/alver/anaconda3/python.exe` (Python 3.13.5, NumPy 2.1.3, pandas 2.2.3, SciPy 1.15.3, scikit-learn 1.6.1), using `python -m pip install --no-deps MiniSom` through that exact interpreter. No existing dependency was downgraded. Henrique's notebook adapts the class SOMPY batch example to MiniSom online training and retains the existing feature preparation.
+
+A separate fresh Jupyter kernel using this Anaconda interpreter passed all 22 code cells in `notebooks/clustering/henrique_school_differences.ipynb`, from `notebooks/clustering/`, with outputs saved. This does not restart or control the open VS Code kernel. SOM training completed; final segmentation, school overlays and sensitivity checks remain pending. The kernel reported an unavailable writable IPython history database; execution and notebook output saving nevertheless completed successfully.
 
 ## Workspace helper
 

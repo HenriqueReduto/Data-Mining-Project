@@ -21,6 +21,38 @@ Entries are current unless marked otherwise. Setup entries are dated 2026-11-10;
 - Evidence: All six source-copy SHA-256 checks passed; three ZIP CRC checks passed; nine notebook sources parsed; 225 PDF pages text-extracted with representative diagrams visually checked. Exact references and hashes are in course-reference/course-update-2026-12-02.md.
 - Consequence: Practical 5 SOMPY and lecture-supported spectral clustering/z-scores/QE/TE replace the prior lack-of-source claims. Mandatory project algorithms and final SOM implementation are not established solely by coverage. No dependency installations or analysis notebook changes authorized by this source update.
 
+## Use MiniSom for Henrique's SOM implementation
+- Date/status: 2026-12-02; user explicitly approved adapting to MiniSom and installing its dependency after the missing-SOMPY diagnosis.
+- Installed MiniSom 2.3.6 with --no-deps in C:/Users/alver/anaconda3/python.exe (Python 3.13.5). No NumPy downgrade or other package change was performed.
+- Retain the same nine-column prepared matrix from seven conceptual features. Use provisional 10x12 rectangular PCA-initialized MiniSom, Gaussian neighborhood, Euclidean activation, seed 42, sigma 3, learning rate 0.3, explicit asymptotic schedules and 60,000 online random updates. This is an explained adaptation from Practical 5 SOMPY batch training, not a final validated parameter choice.
+- Fresh Jupyter execution using that exact Anaconda interpreter passed all 22 notebook code cells, with outputs saved. Euclidean QE 1.1462; cardinal-neighbor TE 0.1032; MiniSom diagonal-allowed TE 0.0247; occupied units 114/120. The two adjacency conventions are explicitly distinguished. This was a separate fresh kernel, not control or restart of the user's open VS Code kernel.
+- Next: U-matrix/component planes and school-normalized overlays, followed by justified prototype segmentation and sensitivity checks. No final SOM clusters selected.
+
+## Soft clustering with numerical-only GMM
+- Date/status: 2026-12-02; user explicitly requested soft clustering and selected "GMM on numerical features; profile activities" in the clarification.
+- Features: G3, studytime, failures, absences, traveltime, total_alc, using existing numerical z-scores and all 649 rows. Activities and school are for profiling, not fitting.
+- Added experiment: component counts 2-6, full/diagonal covariance, floors 0.001/0.01, five EM initializations and seed 42. BIC selects only a provisional review candidate among converged fits. Covariance-floor sensitivity, weighted original-unit profiles, activity proportions, school-average memberships and uncertainty are explicit.
+- Compare partition summaries to a separate K-means fit on the identical numerical-only matrix; preserve earlier seven-feature models. Gaussian assumptions are approximate for counts, bounded grades, ordinal alcohol sum and imputed values. Posterior concentration does not prove calibration or true educational classes.
+- No new dependencies required; scikit-learn is already present in the confirmed Anaconda environment. Fresh Anaconda Jupyter validation subsequently passed all 31 code cells with saved outputs. Lowest BIC was at six components, the search boundary; final component count and model acceptance remain unresolved.
+
+## Incorporate the last density/soft-clustering class into agent guidance
+- Date/status: 2026-12-02; user explicitly identified the supplied PDF as the last class and requested applying it to agent files.
+- Source: docs/references/private/course/DMI_Density_and_Soft_Clustering_2627.pdf, 112 physical pages, SHA-256 0ba5d01795737b4235e903490005ffda2eaa1f874adc9ee11eee73a3814fd506. Copy matches Downloads original; text extracted and relevant passages reviewed; pages 35/50/86 visually checked.
+- Consequence: DBSCAN/HDBSCAN, FCM, GMM/EM/BIC and method-dependent validation (including silhouette caveats, CH/DB/DBCV, ARI and bootstrap stability) now have direct lecture evidence. See course-reference/density-soft-final-class.md for precise page references and adaptations.
+- Boundary: Does not require every taught model, expand experiments, alter feature decisions, install packages or validate existing results. The user's numerical-only GMM choice remains current; density/soft category requirements already have DBSCAN/GMM experiments.
+
+## Add HDBSCAN after DBSCAN in Henrique notebook
+- Date/status: 2026-12-02; user explicitly requested applying HDBSCAN, placing it after DBSCAN and analyzing results.
+- Implementation: sklearn.cluster.HDBSCAN already available in the approved Anaconda environment; no installation required. Main experiment uses unchanged seven conceptual features/nine-column prepared matrix. Explore min_cluster_size 10/20/30/50 and min_samples 5/10/20 with Euclidean distance and eom extraction.
+- Review candidate 20/10 is illustrative, not automatically selected by silhouette. Keep all noise students in school denominators and distinguish assigned membership strength from GMM responsibilities.
+- Diagnostic: separate six-numerical-feature fit at 20/10 checks whether activities indicators drive the assigned groups. This does not replace the primary feature selection. DBCV and bootstrap validation are not computed by this addition.
+
+## Add Fuzzy C-means as an additional soft-clustering experiment
+- Date/status: 2026-12-02; user explicitly requested applying FCM in the soft-clustering work.
+- Implementation added to Henrique notebook using the same six numerical inputs as GMM, activities reserved for profiling. Course source: final density/soft lecture pages 34-44. scikit-fuzzy cmeans uses features-by-students input and clusters-by-students memberships; reconstruct student-indexed outputs by transposing.
+- Compare c=2-6 at m=2 across seeds 42/7/21; provisional c=5 for detailed review, not final selection. Inspect fuzzifier sensitivity. Objective comparisons are within fixed c/m; FPC and maximum membership are not model correctness. FCM profile-center weights are u**m, school-average memberships use u, and degrees are not Gaussian posterior probabilities.
+- Dependency status: scikit-fuzzy absent in confirmed Anaconda kernel. Requested approval to install with --no-deps; pending. No new package installed and no FCM runs performed at this entry.
+
 ## Explain code blocks with concise stage comments
 - Date/status: 2026-11-24; confirmed user preference.
 - Evidence: The user requested direct comments explaining code blocks in a few words, clarified that larger blocks should explain more, then explicitly requested applying this preference to AGENTS.md and memory for future coding.

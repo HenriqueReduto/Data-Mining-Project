@@ -6,6 +6,14 @@ Use this reference when the project reaches model preparation, fitting, evaluati
 
 Read [the current source supplement](course-update-2026-12-02.md) for restored P3/P4 citations, the new P5 SOMPY workflow, lecture-supported QE/TE and z-scores, school overlays, RFM applicability and spectral clustering. This update changes the historical extension boundary below. P5 cells 34?42 build/train; 46?61 visualize/project; 67?84 map prototype clusters to original-value profiles. Never run its installation cells automatically or let SOMPY internal normalization silently change categorical weighting.
 
+## Final class: density, softness and evaluation
+
+Read [the final-class guide](density-soft-final-class.md) before further density/soft experiments or model selection. DENSITY-SOFT pages 6-32 teach DBSCAN/HDBSCAN; 34-44 FCM; 45-56 GMM/EM/covariance/BIC; 58-87 internal metrics, DBCV, ARI and resampling stability. Physical one-based page citations and project caveats are in that guide.
+
+FCM uses membership powers u**m for center updates; GMM uses probabilistic responsibilities gamma and estimates covariance/mixture weights. Do not equate these with HDBSCAN assigned strengths. The approved GMM fits six numerical features with activities for profiling; comparisons to other algorithms need matched feature spaces. A one-component GMM baseline and a wider range merit review before accepting a best-at-boundary six-component result.
+
+Use shape-appropriate metrics: the final lecture explicitly demonstrates that silhouette can favor an incorrect convex split over correct density-connected groups (page 68). DBCV is an alternative requiring its own verified implementation/dependency, not a result already computed in this project. A fixed seed, between-model ARI and bootstrap stability are distinct checks; stability is necessary evidence but not proof of correct clusters.
+
 ## Prepare features and retain identities
 
 Lab evidence is P4 cells 13–17, 79–84 and P4S cells 13–19. The source selects explicit feature lists, creates copies, checks correlation, and scales selected numeric measurements.
@@ -107,7 +115,7 @@ Explain lambda expressions, `.explode`, joins, and set operations when those tas
 
 ## Extensions and validation gaps
 
-The historical 2026-11-12 review of 12 notebooks did not include Practical 5. The 2026-12-02 sources now demonstrate SOMPY, PCA initialization and prototype/BMU clustering; the SOM lecture teaches z-score preparation, QE/TE and spectral clustering and names MiniSom. Clustering I page 25 names DBSCAN as density-based, but the supplied labs do not demonstrate its implementation. Gower distance, RobustScaler, silhouette, adjusted Rand index, resampling stability, Pipeline, SimpleImputer, KNNImputer and OneHotEncoder workflows remain extensions relative to the available notebook sources. Read the supplement for exact evidence and avoid equating a lecture mention with a verified API implementation or mandatory deliverable.
+The historical 2026-11-12 review of 12 notebooks did not include Practical 5. The 2026-12-02 sources now demonstrate SOMPY, PCA initialization and prototype/BMU clustering; the SOM lecture teaches z-score preparation, QE/TE and spectral clustering and names MiniSom. Clustering I page 25 names DBSCAN; the final DENSITY-SOFT lecture now explains its algorithm and parameterization, HDBSCAN, FCM and GMM. The supplied notebook labs still do not provide these implementation workflows. Silhouette, adjusted Rand index and resampling stability are now lecture-supported, though their project implementations extend the available lab notebooks. Gower distance, RobustScaler, Pipeline, SimpleImputer, KNNImputer and OneHotEncoder workflows remain outside the verified course patterns. Read the supplement for exact evidence and avoid equating a lecture mention with a verified API implementation or mandatory deliverable.
 
 When extending the labs, explain purpose, syntax, inputs, outputs, package/version requirements, and validation. Consult current primary documentation for exact APIs before implementation. Historical project experiment results in `prior-experiments.md` require code verification before adoption. Numeric scores from different encoded feature spaces need contextual interpretation.
 
