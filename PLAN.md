@@ -1,4 +1,15 @@
-# Plan: data understanding and preprocessing
+# Plan: Data Mining I
+
+## Current handoff: Henrique's school comparison (2026-12-07)
+
+- Review candidate: [Final Notebook.ipynb](notebooks/clustering/Final%20Notebook.ipynb). The English draft contains saved outputs from eight code cells and has not been submitted.
+- Fit pooled profiles without school as an input. K-means (five clusters) is the main comparison; Ward (two clusters) is the cross-check. The profile with lower grades and more prior failures is about 22% in MS and 7% in GP in the K-means run. This is a difference in profile composition, not a causal school effect.
+- Next: Henrique reviews the notebook and confirms the feature choices, cluster interpretation and school denominators. In the target VS Code/Jupyter kernel, restart and run all cells against the approved local data; check the input hash and saved tables. No submission or group-wide model selection is implied.
+- On another computer: open this branch at the repository root and provision the authorized prepared CSV locally at `data/processed/student_data_preprocessed.csv`. The loader accepts `IMS_DATA_MINING_ROOT` for an alternate project root. Keep datasets, credentials and generated per-student results out of this handoff. No fresh rerun on another computer was performed.
+- Separate local work on Stan's notebook and files under `src/` is outside this handoff.
+
+## Earlier milestone record: data understanding and preprocessing
+
 
 ## Context
 - Confirmed brief: `docs/project-brief.md`.
@@ -21,7 +32,7 @@
 - [ ] 9. Restart and run the first-milestone notebook top to bottom in the user's environment. Check: consistent outputs, raw inputs preserved, versions recorded, portable paths, readable explanations, and the user can explain the adopted code.
 - [ ] 10. Agree dashboard requirements and the next modelling objective with the user; update this plan while retaining completed history. Check: the dashboard has a practical school-use question and the modelling plan includes comparison and validation.
 
-## Next action
+### Historical next action (preprocessing milestone)
 Review the new family-size retention scenario with the user: `notebooks/aitest/data_exploration_famsize.ipynb` and `notebooks/aitest/data_preprocessing_famsize.ipynb`. Inspect donor-group support, zero-as-unknown interpretation, fallback/rounding, and the correction audit before adopting estimates for clustering. Positive sizes, including 1, are preserved. These separate variants supersede exclusion only for the new scenario; existing notebooks are preserved. The user reports professor feedback against dropping the feature. The selected VS Code kernel still needs a fresh run. Earlier next-action text below is historical and needs reconciliation with the expanded current exploration notebook.
 
 Finish exploration through guided cells in `notebooks/data_exploration.ipynb`, then save a duplicate in `GroupXX_DMI_2627/` as the user requested. Review confirms study-time checks are present. Remaining coverage includes grades/age, rating distributions, support/access categories, relevant relationships/plots, variable roles, and a final findings/limitations summary. Start with grade distributions and zero-grade counts. Before delivery copying, validate fresh execution, readability, and data-loading instructions from the submission location. Preprocessing stays in its separate notebook.

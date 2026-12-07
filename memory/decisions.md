@@ -112,3 +112,10 @@ Entries are current unless marked otherwise. Setup entries are dated 2026-11-10;
 - Scope: Project workspace and shared red-project-setup skill/templates. Supersedes the original setup restriction on reorganization only for these requested content-preserving relocations. Existing teaching and direct-notebook-edit boundaries remain current.
 - Evidence: User explicitly requested updates to both the project and skill and supplied section 10 Workspace setup, its directory tree, and minimum ignore entries. New paths are documented in ../README.md.
 - Validation: source hashes preserved; workspace helper and documentation links checked; skill validator passed.
+
+
+## Henrique's review candidate uses a school-independent clustering design (2026-12-07)
+
+- Scope: Henrique's school-comparison analysis, not the group's other clustering views.
+- Fit pooled student profiles without school as a feature. Use school afterwards only to compare within-school profile proportions. Use K-means (k=5) for the detailed breakdown and Ward (k=2) as a coarser check rather than claiming that the solutions or cluster labels are identical.
+- Evidence: the candidate notebook and saved tables in `notebooks/clustering/Final Notebook.ipynb`. Describe the observed difference as composition, not a school effect. Keep the notebook in review until Henrique validates the outputs and it runs from a fresh target kernel.
