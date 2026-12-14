@@ -2,6 +2,23 @@
 
 Entries are current unless marked otherwise. Setup entries are dated 2026-11-10; later decisions carry explicit dates. Evidence is the user's decisions and inspected source files where specified.
 
+## School-pure cluster experiment rules
+- Date/status: 2026-12-10; rules validated by the user before building two experimental notebooks in notebooks/aitest/.
+- Target 100% one-school purity, fallback 90%; a cluster counts only if its specific school contributes at least 10% of that school's students (43 GP, 23 MS), justified conceptually (recognizable, plannable student type), not by chance probabilities. Purity reported with lift against school share (Practical 3 concept).
+- Features: all except school and reason; G3 only (G1/G2 excluded as near-duplicates). Prepared data unchanged, including school-conditioned imputation. Numerical z-scores (scaler on all students) plus unscaled one-hot categories; K-Prototypes on z-scores plus raw categories.
+- Models: K-means, hierarchical (Ward/average/complete), spectral (10/20 neighbours), SOM prototype clustering (K-means/Ward), K-Prototypes; k=2-15. Density and soft models excluded. Best = purity rule, purity, own-school size; then 80% subsampling stability (Jaccard). No permutation test (not in course materials) and no decision tree.
+- Within-school variant: fit per school; other-school students placed in a cluster only within its 95th-percentile member distance to the centre.
+- kmodes 0.12.2 installed with pip --user in Python 3.14.10 at the user's explicit approval; scikit-fuzzy deliberately not installed.
+- Scope (user decision 2026-12-10): both notebooks stay as experiments in notebooks/aitest/ and are not part of the final notebook or report.
+
+## Henrique notebook completion and recommended final model
+- Date/status: 2026-12-10; user explicitly requested applying the completion list, then approved K-means k=5 as the final model the same day. Wider group agreement has not been recorded.
+- Decision: K-means k=5 on the seven-feature/nine-column matrix (random_state 42, n_init 20), with K-means k=2 exported as the robust companion. Ward not retained.
+- Evidence (fresh run, Python 3.14.10, sklearn 1.9.1): bootstrap mean ARI K-means 0.814/0.724/0.690/0.652 (k=2-5) vs Ward ~0.49-0.51; k=5 cluster Jaccard mainstream 0.807, failures 0.805, high study 0.642, long travel 0.639 (reappears in 65/100 resamples), absences/alcohol 0.602. K-means robust to 99th-percentile capping, activity exclusion/down-weighting and overall-median imputation (ARI >= 0.83); log1p durations removes the high-study and long-travel profiles (ARI 0.257 at k=5).
+- Persistent school finding: previous-failures/lower-grades profile 14.6-16.0 pp more prevalent in MS across all scenarios (final 22.1% MS vs 7.1% GP). High study more common in GP but setting-dependent; absences/alcohol and long-travel differences small or setting-dependent.
+- FCM moved unexecuted to notebooks/clustering/archive/henrique_fcm_unexecuted.ipynb (scikit-fuzzy absent; GMM covers soft clustering). SOM kept as a visual exploration only. Zero-fill of failures/absences kept as documented baseline: raw file has no recorded zeros for either (551/260 blanks).
+- The five-feature baseline archive named in the entry below (notebooks/reference/henrique_school_differences_five_feature_baseline.ipynb) is absent from this checkout; the notebook no longer references it.
+
 ## Replace family size with combined alcohol rating in Henrique notebook
 - Date/status: 2026-12-02; explicitly requested by the user, superseding famsize inclusion for this notebook.
 - Decision: total_alc = Dalc + Walc replaces famsize among clustering features; activities remains included. Dalc and Walc remain unchanged and appear separately in original-unit profiles.

@@ -66,6 +66,7 @@ The working two-group K-means baseline has silhouette approximately 0.083 and st
 | --- | --- |
 | `outputs/student_data_preprocessed.csv` | Prepared input consumed by the modelling notebook. Recreated by preprocessing. |
 | `outputs/modelling/` | Candidate evaluation tables, exploratory assignments, sensitivity results and validation figures. |
+| `outputs/henrique_school_profiles/` | Retained K-means k=5 and companion k=2 labels with `student_row_id` and school, plus a JSON settings record. Recreated by `notebooks/clustering/henrique_school_differences.ipynb`. |
 | [Final report PDF](outputs/reports/GroupXX_DMI_2627_Final_Report.pdf) | Nine-page analytical report with profiles, interventions, practical support framework and limitations. Group details and final validation remain outstanding. |
 | [Model-selection review PDF](outputs/reports/model_selection_review.pdf) | Detailed review of candidate solutions and required follow-up checks. |
 | `outputs/reports/*preview/` | Rendered page images used for PDF layout checks. |
@@ -89,6 +90,10 @@ These checks precede the notebooks' relocation to `notebooks/aitest/`. A fresh t
 The user approved installing MiniSom 2.3.6 in `C:/Users/alver/anaconda3/python.exe` (Python 3.13.5, NumPy 2.1.3, pandas 2.2.3, SciPy 1.15.3, scikit-learn 1.6.1), using `python -m pip install --no-deps MiniSom` through that exact interpreter. No existing dependency was downgraded. Henrique's notebook adapts the class SOMPY batch example to MiniSom online training and retains the existing feature preparation.
 
 A separate fresh Jupyter kernel using this Anaconda interpreter passed all 22 code cells in `notebooks/clustering/henrique_school_differences.ipynb`, from `notebooks/clustering/`, with outputs saved. This does not restart or control the open VS Code kernel. SOM training completed; final segmentation, school overlays and sensitivity checks remain pending. The kernel reported an unavailable writable IPython history database; execution and notebook output saving nevertheless completed successfully.
+
+On 2026-12-10 `notebooks/clustering/henrique_school_differences.ipynb` was completed (stability, sensitivity, final selection, profiles, export) and passed all 50 code cells in a fresh kernel using Python 3.14.10 from `notebooks/clustering/`, executed with jupyter_client outside VS Code. It runs from the project root, `notebooks/` or `notebooks/clustering/`. The unexecuted FCM draft is archived at `notebooks/clustering/archive/henrique_fcm_unexecuted.ipynb`.
+
+Two experimental notebooks test whether any cluster can contain students from only one school: `notebooks/aitest/school_pure_clusters_all_students.ipynb` and `notebooks/aitest/school_pure_clusters_within_school.ipynb`. Both run from the project root, `notebooks/` or `notebooks/aitest/`, need MiniSom and kmodes (0.12.2, installed with `pip --user` on 2026-12-10), and passed fresh-kernel runs with Python 3.14.10 outside VS Code.
 
 ## Workspace helper
 
