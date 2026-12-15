@@ -2,6 +2,14 @@
 
 Entries are current unless marked otherwise. Setup entries are dated 2026-11-10; later decisions carry explicit dates. Evidence is the user's decisions and inspected source files where specified.
 
+## Simplified school-comparison notebook
+- Date/status: 2026-12-14, revised 2026-12-15 at the user's request. Existing notebooks unchanged; replacement of the annex in final_clustering.ipynb not decided.
+- File: notebooks/clustering/henrique_school_differences_Claude.ipynb (23 cells, 10 code). Shared model on all 649 students; school used only for comparison.
+- User decisions (2026-12-15): 28 features = all except school, reason, G1, G2, Dalc and Walc, with total_alc = Dalc + Walc described as an alcohol-rating score (12 numerical z-scores + 16 categorical one-hot, 72 columns). Purity search and separate per-school clustering removed (user judged them not meaningful). User asked that the justification state that the 28-feature set itself brings low stability, and that the notebook not show any comparison with the earlier 7-feature set. Final choice (user, 2026-12-15): K-means k=4 (k=5 was applied briefly, then corrected by the user).
+- Models compared at k=2-8: K-means, Ward/average/complete, K-Prototypes (Huang), MiniSom 11x12 + Ward, Spectral, GMM (diagonal), plus DBSCAN/HDBSCAN grids. FCM not applied (scikit-fuzzy not installed).
+- Verified evidence: K-means bootstrap ARI with 28 features 0.801/0.669/0.458/0.413 (k=2-5) and 0.36-0.46 for k=4-8; same method on the 7 earlier features 0.64-0.74 for k=4-8 (internal evidence only; not shown in the notebook). K-means silhouette 0.106 at k=2, flat 0.049-0.053 for k=4-8; k=4 is the most stable of k=4-8 (0.458) and its smallest cluster has 76. k=4 is an interpretability choice, not a metric optimum.
+- k=4 profiles: Typical, good grades 271; Quieter, less involved 157; Social life and alcohol 145; Low grades and failures 76. Prevalence GP vs MS: 49.4/27.4, 21.5/29.2, 21.5/23.9, 7.6/19.5. At k=5 a high-study group of 32 (5 MS) splits off, mostly from Typical. Lowest-grade cluster more common in MS for six models x k=2-8 (1.7-22.5 pp).
+
 ## School-pure cluster experiment rules
 - Date/status: 2026-12-10; rules validated by the user before building two experimental notebooks in notebooks/aitest/.
 - Target 100% one-school purity, fallback 90%; a cluster counts only if its specific school contributes at least 10% of that school's students (43 GP, 23 MS), justified conceptually (recognizable, plannable student type), not by chance probabilities. Purity reported with lift against school share (Practical 3 concept).

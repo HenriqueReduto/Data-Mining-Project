@@ -13,6 +13,7 @@ New family-size retention variants (17 November): [exploration](notebooks/aitest
 | [data_exploration.ipynb](notebooks/data_exploration.ipynb) | Working exploration of distributions, missingness, family comparisons, grades and relationships. |
 | [data_preprocessing.ipynb](notebooks/data_preprocessing.ipynb) | Earlier preprocessing notebook. Currently references `student_data` without defining it, so fresh-session execution needs correction. |
 | [GroupXX_DMI_2627_Preprocessing.ipynb](notebooks/aitest/GroupXX_DMI_2627_Preprocessing.ipynb) | Standalone preprocessing draft with documented assumptions, before/after checks and prepared CSV export. |
+| [henrique_school_differences_Claude.ipynb](notebooks/clustering/henrique_school_differences_Claude.ipynb) | GP/MS comparison (revised 2026-12-15): 28 features with total_alc, all available clustering models compared, K-means k=4 profiles and prevalence by school. Executed with saved outputs. |
 | [GroupXX_DMI_2627_Modelling.ipynb](notebooks/aitest/GroupXX_DMI_2627_Modelling.ipynb) | Executed model experiments covering K-means, Ward hierarchical clustering, DBSCAN, SOM and RFM applicability. Includes profiles and sensitivity comparisons. |
 | [GroupXX_DMI_2627_EDA.ipynb](notebooks/reference/GroupXX_DMI_2627_EDA.ipynb) | Earlier combined EDA/preprocessing version. Contains conflicting treatments and a loader assigning `df` while printing `data.shape`. Review before reuse. |
 
