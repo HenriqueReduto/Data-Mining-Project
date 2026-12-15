@@ -2,6 +2,12 @@
 
 Entries are current unless marked otherwise. Setup entries are dated 2026-11-10; later decisions carry explicit dates. Evidence is the user's decisions and inspected source files where specified.
 
+## School median for unknown parental education
+- Date/status: 2026-12-15; explicitly requested by the user.
+- Decision: students with both parents' education unknown get the median parent_edu of their own school (GP 3, MS 2), not the median of all students. Applied in notebooks/clustering/stan_family_context.ipynb (cells 28-29) and notebooks/clustering.ipynb (cell 6).
+- Evidence: only 2 students are affected, both GP; overall median and GP median are both 3, so results are unchanged. Fresh-kernel copies (Python 3.14.10) reproduced every saved text output except the updated print line and float rounding in Stan's inertia lists.
+- Also applied 2026-12-15 at the user's request: notebooks/final_clustering_stan.ipynb (cell 9) and notebooks/clustering/final_clustering_alvaro.ipynb (cell 3). Fresh-kernel copies reproduced all saved text outputs; only figure-size labels differed (display resolution).
+
 ## Simplified school-comparison notebook
 - Date/status: 2026-12-14, revised 2026-12-15 at the user's request. Existing notebooks unchanged; replacement of the annex in final_clustering.ipynb not decided.
 - File: notebooks/clustering/henrique_school_differences_Claude.ipynb (23 cells, 10 code). Shared model on all 649 students; school used only for comparison.
@@ -188,3 +194,9 @@ Entries are current unless marked otherwise. Setup entries are dated 2026-11-10;
 - Scope: Project workspace and shared red-project-setup skill/templates. Supersedes the original setup restriction on reorganization only for these requested content-preserving relocations. Existing teaching and direct-notebook-edit boundaries remain current.
 - Evidence: User explicitly requested updates to both the project and skill and supplied section 10 Workspace setup, its directory tree, and minimum ignore entries. New paths are documented in ../README.md.
 - Validation: source hashes preserved; workspace helper and documentation links checked; skill validator passed.
+
+## Simplify clustering code for the project defence
+- Date/status: 2026-12-15; user explicitly requested simplification of notebooks/clustering.ipynb and notebooks/clustering/henrique_school_differences.ipynb.
+- Decision: use explicit feature roles, named intermediate calculations, ordinary loops, short purpose-led cells and visible per-model fitting. Keep coding-source references outside the notebooks in memory/clustering-code-simplification.md.
+- Preserved: data, imputation, scaling, transformations, selected models/k, grids, seeds, starts, stability procedures, school denominators and substantive conclusions. The family label-matching count was replaced by the membership cross-tab and ARI; assignments are unchanged.
+- Evidence: fresh-kernel simplified runs passed 38 and 21 code cells. All 41 captured before/after result objects match within 1e-10; all seven chart PNG hashes are identical. Data and unrelated notebook hashes were preserved. Current cell map and exact source references are in the linked note. Native VS Code rendering and formal nbformat-schema validation were not performed.

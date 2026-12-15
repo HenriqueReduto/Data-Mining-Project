@@ -3,6 +3,8 @@
 Read entries relevant to the active task and verify potentially stale claims against current files.
 
 - `decisions.md`: confirmed choices, reasons, scope, and evidence.
+- [clustering-code-simplification.md](clustering-code-simplification.md): 2026-12-15 readability refactor, coding-source references outside the notebooks, current cell map and fresh-kernel baseline-equivalence evidence.
+- [methodological-decisions-and-defence.md](methodological-decisions-and-defence.md): current implementation, rationale, qualifications and checks for data treatment, four model perspectives, interpretation and delivery; includes the distinction between shared Unknown labels and model-specific mode filling. Reviewed 2026-12-15; recommendations remain pending where labelled.
 - `course-baseline.md`: core agent coding and teaching guide, including the confirmed brief-purpose/stage-comment style, source citation convention, and historical 12-notebook index and the new Practical 5 additions. Read its relevant task reference before proposing notebook code.
 - `course-reference/exploration.md`: loading, selection, summaries, missingness, and grouped/categorical comparisons.
 - `course-reference/preprocessing.md`: duplicates, approved filling, types, encoding, scaling, and dataset handoff checks.

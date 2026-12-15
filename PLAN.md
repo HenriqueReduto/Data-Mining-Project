@@ -132,3 +132,19 @@ Compare and validate clustering solutions; develop student profiles and ethical 
 - Relocated raw CSV, private documents, and the root duplicate notebook into their documented locations. Original notebook code remains unchanged; its historical CSV path needs adaptation in the future working copy.
 - Validation: the workspace helper passed from the project root; all moved inputs matched their original SHA-256 hashes; unchanged project files were preserved; all updated Markdown links resolved; the setup skill passed its bundled validator.
 - No dependencies installed, Git initialized, or analysis/dashboard code implemented. The next teaching step remains task 3.
+
+## Decision-defence guide (2026-12-15)
+
+Created [memory/methodological-decisions-and-defence.md](memory/methodological-decisions-and-defence.md) at the user's request. Consolidates the current local preprocessing and four clustering perspectives with their rationale, assumptions, alternatives and outstanding validation. Includes the existing school-specific mode treatment and the recommendation to preserve Unknown in shared data; no new imputation decision was adopted. Current renamed notebooks and source hashes are recorded; old next-action entries above describe historical versions. Read-only CSV checks and source/link checks passed; no notebook workflow was rerun for this documentation task. Analytical notebooks, data, model settings and existing user changes were preserved.
+
+## Clustering readability update (2026-12-15)
+
+Completed the requested simplification of notebooks/clustering.ipynb and notebooks/clustering/henrique_school_differences.ipynb. Retained all analytical choices; replaced compact constructs with explicit steps and short cells. Fresh independent kernels passed all 59 code cells; 41 captured result objects and all seven charts match freshly executed original baselines. Saved executed outputs. Coding references, current cell mapping and limitations are recorded in [memory/clustering-code-simplification.md](memory/clustering-code-simplification.md), outside notebook prose. Next: review the clearer cells together and rerun in the group's selected VS Code kernel. No commit, push or submission.
+
+## Pooled versus separate-school K-means audit (2026-12-15)
+
+Refitted pooled/GP-only/MS-only K-means with the current 27-feature/71-column matrix, k=5, seed 42 and 20 starts; retained common pooled scaling. Fresh pooled labels match both notebooks and separate-school profiles match clustering.ipynb. Under its nearest-centre reference rule, 113/423 GP and 42/226 MS students receive a different profile reference; ARI 0.481683/0.504512. The 155 exact IDs, transitions, profiles and alternative-alignment sensitivity are in [the output audit](outputs/kmeans_pooled_vs_school_2026-12-15/README.md). Local groups split and merge, so references are not equivalent clusters; the alternative forced one-to-one matching gives 117/70 differences. No notebook or data edits. These diagnostic files are not runtime inputs or additional notebook deliverables.
+
+## Pooled versus separate-school K-means: k=4 correction (2026-12-15)
+
+Repeated the requested diagnostic with k=4 for pooled, GP-only and MS-only fits; 27 features, 71 columns, common pooled scaling, seed 42, 20 starts. Live pooled labels match the executed school-notebook k=4 candidate. Nearest-centre correspondence gives 175/423 GP and 91/226 MS differences (266 total), with ARI 0.301057/0.262732. The four pooled profiles include a health-rating split and differ from the earlier five-group definitions. Exact IDs, transitions, profiles and alternative-alignment counts (188/91) are in [the k=4 audit](outputs/kmeans_pooled_vs_school_k4_2026-12-15/README.md). Notebooks and source data unchanged; the prior k=5 diagnostic is preserved separately. This does not change the notebooks' selected k=5 model.
