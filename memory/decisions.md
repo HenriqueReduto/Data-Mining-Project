@@ -1,5 +1,87 @@
 # Decisions
 
+**16 December 2026 — Perspective comparisons.** Use the current `notebooks/final_clustering.ipynb` for the six Background, seven Support and six Habits inputs. The three dedicated notebooks compare 3–5 groups without changing the combined model. For density methods, record which counts occur in the grid, coverage and noise. Compare against K-Means on the same assigned rows. Keep GMM numerical only. Grades and school composition enter the interpretation after fitting, with school also used to fill missing answers.
+
+**16 December 2026 — Four Habits groups.** Section 3 of `background_support_habits.ipynb` uses four clusters for K-Means and Spectral. They agree on 604 of 649 assignments after label matching (ARI 0.820). K-Means profile sizes are 201, 106, 179 and 163. Section 3.5 compares H4 with the other three profiles combined. All 16 Support × Habits pairs occur, ranging from 14 to 78 students.
+
+**16 December 2026 — Selected Background grouping.** Use three Background clusters in `background_support_habits.ipynb`. B1 — Higher Educational Background (328), B2 — Lower Educational Background (246) and B3 — Academic Vulnerability (75). Section 1.4 reports mean resampling ARI 0.991. Adding occupations leaves all assignments unchanged. Section 1.8 reports 37 low final grades among 75 early flags and 90 among 168 students on the G2 list. Support and Habits keep four and five clusters respectively.
+
+**16 December 2026 — Four Support groups.** In `background_support_habits.ipynb` use four groups for Support K-Means and Ward. Section 2 reports 231 smaller households, 202 larger households, 99 students with lower relationship ratings and 117 with longer journeys. K-Means mean resampling ARI is 0.959, Ward 0.354 and agreement 0.374. Section 4 covers 20 pairs of 12 to 65 students.
+
+**16 December 2026 — Age in Background.** In `background_support_habits.ipynb` standardise age alongside failures and parent_edu. Keep nursery, address and Pstatus. Section 1.4 reports mean resampling ARI 0.908, rising to 0.960 with occupations, which change three flags. Section 1.8 shows 36 low final grades among 73 B4 students. The exploratory rule of at least two prior failures or one at age 17 or above identifies 41 among 82. The B4-based G2 list includes 90 low final grades among 167.
+
+**16 December 2026 — Selected Background inputs.** Include Pstatus alongside failures, nursery, address and parent_edu. Replace U in Pstatus with each school's mode and encode T as 1 and A as 0. In Section 1.4 of `background_support_habits.ipynb`, adding Mjob and Fjob leaves assignments unchanged and reduces mean resampling ARI from 0.981 to 0.864. Keep both occupations outside the selected fit.
+
+**16 December 2026 — Background sensitivity.** Section 1.4 of `background_support_habits.ipynb` retains four inputs. Adding Mjob, Fjob and Pstatus increased encoded columns from 5 to 16. All assignments matched (ARI 1), including 29 B4 students. Mean resampling ARI fell from 0.964 to 0.864 using prepare_matrix (0.835 with Pstatus placed after the address indicators).
+
+**16 December 2026 — Paid lessons in Support.** In `background_support_habits.ipynb` use 4 Background, 7 Support and 6 Habits inputs. Paid lessons describe extra academic help. Lack of paid lessons alone cannot establish a financial barrier. Section 4.7 shows that Support captures 0.5% of variation in paid lessons, 0.2% in school support and 0.7% in family study support. All 25 combinations occur with 9 to 50 students per pair.
+
+**16 December 2026 — Background, Support and Habits variant.** In `notebooks/background_support_habits.ipynb`, exclude age. Background uses failures, nursery, address and highest parental education. Support uses internet, capped travel time, famrel, famsup, famsize and schoolsup. Habits uses seven inputs without schoolsup. Section 1.4 reports higher education plans among 285/294 known B1 responses and 277/334 elsewhere. B4 matches the 29 students with two or more prior failures exactly. Section 1.8 shows 152 students on the G2 list including 90 of 100 below 10 in G3. Support captures only 0.1% of variation in schoolsup and 0.9% in famsup, so check individual responses.
+
+**16 December 2026 — Two stages of follow-up.** In `three_perspectives.ipynb` sections 1.6–1.8, B4 identifies 72 potential early check-ins if inputs are available before G1. G2 below 10 takes priority for 49 of these students and 96 others. The remaining 23 stay on the check-in list. Monitor declines during regular contact. Adding every decline would increase workload from 168 to 283 with the same 90 of 100 low G3 results reached in this cohort. Section 4.4 maps both stages using the same denominators.
+
+**16 December 2026 — School choice.** Exclude `reason` from Student Background. Address and travel time describe current travel constraints more directly. Section 1 of `three_perspectives.ipynb` reports a silhouette of 0.253 and mean resampling ARI of 0.931. B4 includes 72 students.
+
+**16 December 2026 — Three perspectives.** Exclude health and romantic status from clustering because neither gives a specific measure of study or social routines. In section 3.5 of `three_perspectives.ipynb`, 17/108 in H4 and 40/134 in H5 rated health 1 or 2. In section 3.6, count a teacher in either recorded parental occupation as yes. Require two known non-teaching occupations for no. Exclude unknowns from percentages (3 in H2 and 18 elsewhere). Teacher shares were 18/97 in H2 and 73/531 elsewhere. These comparisons describe the fitted profiles and cannot establish causes.
+
+2026-12-16 — Adopted four Family inputs in three_perspectives.ipynb. Student Background keeps its name and eight inputs. G2 below 10 prompts review, B4 or negative progression otherwise suggests an optional check-in. Section 1.6 finds 89/100 low final grades reached by G2 alone and 90/100 by any signal. Section 4 compares the two labels with 14 inputs. No prospective validation.
+
+2026-12-16 — In three_perspectives.ipynb, section 2.5 tests four Family inputs separately (645/649 matched). Section 4.3 gives 90.5% mean retention for both labels over 20 subsamples with fixed preparation. Section 4.4 finds G3 MAE 2.266 for the labels, 2.177 for 17 inputs and 2.409 for the mean in five held-out folds. Neither representation beats the mean on progression. These comparisons start from the prepared CSV.
+
+2026-12-16 — Student Background stays fixed and serves as context for review. Only Family Context and Habits & Activities define combinations in section 4 of three_perspectives.ipynb. B4 flags 68 students and misses 65 of the 100 final grades below 10. All 25 pairs occur, ranging from 9 to 39 students.
+
+2026-12-16 — The separate three-perspective design uses 8 Student Background, 7 Family Context and 10 Habits & Activities inputs. In `notebooks/three_perspectives.ipynb` section 4, 98 of 100 combinations occur and 38 contain 1–4 students. G2 minus G1, G3 and school are outcomes. School also defines imputation groups. The original final clustering notebook is preserved.
+
+2026-12-16 — School Comparison excludes health and romantic from fitting and keeps both in the profile table. Sections 1 and 3 share caps of 547 study minutes and 53.5 travel minutes. Section 4 shows that More prior failures includes 31 of 100 students below 10.
+
+2026-12-16 — The user set School Comparison to four groups only. Family Background and Habits & Access retain five each. In final_clustering.ipynb sections 1 and 4, the four school groups contain 69, 192, 131 and 257 students. More prior failures appears in 23 of 25 combinations. The separate working copy is outside the final analysis.
+
+2026-12-15 — The user restored five school clusters. Section 1 of final_clustering.ipynb uses the 27 inputs and names from clustering.ipynb. This supersedes the three-group decision. Section 4.4 focuses on More prior failures (61 students, 20 combinations, 31 below 10). All grades remain outside the fit.
+
+2026-12-15 — Exploratory only. In `notebooks/aitest/school_grade_comparison.ipynb` the three-grade fit grouped 73/100 students below 10 in the lowest cluster (baseline 38). G3 plus progression had the highest mean bootstrap ARI (0.712 across 30 draws). No model change adopted.
+
+## School profile alignment adopted on 2026-12-15
+
+The user adopted the three-cluster school comparison. Section 4.4 of final_clustering.ipynb shows 24, 20 and 24 combinations for Underperforming, Average and Overperforming respectively. Cramér’s V for the 25 × 3 counts is 0.533. Underperforming contains 38 of 100 students below 10 and 38 others. Shared inputs limit independent validation.
+
+## School Comparison first test with three clusters, 2026-12-15
+
+The user requested Underperforming, Average and Overperforming. Section 1 of final_clustering.ipynb retains the 27 inputs and uses pooled G3 means after fitting to order these names. Groups contain 76, 199 and 374 students. Mean bootstrap ARI is 0.620 and silhouette is 0.068. The school-specific grade order holds but individual grades overlap. The original five-group benchmark remains in clustering.ipynb.
+
+## Five Family clusters selected, 2026-12-15
+
+The user selected five Family clusters in final_clustering.ipynb. This supersedes the earlier four-group choice. Section 2.5 reports 160 and 142 students in smaller families with higher and lower parental education, 144 and 119 in larger families respectively, and 84 with lower relationship ratings. Mean subsample ARI is 0.956, silhouette 0.240 and Ward agreement 0.651. Section 4 covers all 25 combinations and Cramér’s V is 0.115.
+
+## Standardised two-profile comparison, 2026-12-15
+
+The user requested StandardScaler and retained time caps. In final_clustering.ipynb, standardise the three Family and six Habits & Access numerical or ordinal measures and keep binary answers at 0/1. Study time is capped at 547 minutes and travel time at 53.5 before scaling. Keep four and five groups for comparison. Mean K-means subsample ARI is 0.814 and 0.706 respectively. Five Family groups are more stable (0.956). Section 3.5 shows the former binary answer patterns alone now match at most 230 and 210 assignments respectively. Section 4 shows all 20 combinations and V = 0.103.
+
+## Earlier two-profile comparison with MinMax scaling, superseded 2026-12-15
+
+The user selected K-means, checked against Ward for Family and spectral clustering for Habits & Access, prioritising four or five groups. The notebook uses four Family groups (Ward ARI 1.000) and five Habits & Access groups (spectral ARI 0.971 at 30 neighbours). Four Habits & Access groups have greater stability. Five distinguish the 44-person guidance profile. These are working selections based on inputs and stability. Grades were kept outside selection.
+
+Sections 2.5 and 3.5 show that filled famsup and nursery reproduce Family, while activities, internet and higher reproduce Habits & Access. Section 4 shows all 20 combinations, Cramér’s V 0.085, and 22 of 66 students without higher education plans outside the guidance profile. Recorded answers remain necessary for outreach.
+
+## School modes for categorical responses in the two focused models, 2026-12-15
+
+The user corrected the earlier median instruction. For final_clustering.ipynb, fill unknown categorical responses with the within-school mode of recorded answers before encoding. GP and MS modes are yes for famsup, nursery, higher and internet and no for schoolsup and paid. Activities has mode yes in GP (207 yes, 197 no) and no in MS (91 yes, 123 no). The derived ordinal parental education score retains the school median for two missing scores. The broad comparison retains the original one-hot treatment.
+
+In the earlier MinMax run, the four-group Family partition matched famsup and nursery patterns exactly (ARI 1).
+
+## Access and support in the combined analysis, 2026-12-15
+
+The user extended Yassir's five-feature model to cluster_combinations.ipynb. Sections 4–8 retain the existing Family and Habits K-means assignments. The ordered access assignments match Yassir's annex and clustering.ipynb. Of 80 combinations, 77 occur and 13 are singletons. Cramér's V rounds to 0.138 for both Access pairs and 0.059 for Family × Habits. All three fits exclude G3. Earlier combined counts refer to superseded models.
+
+## Access and support proposal implemented in two notebooks on 2026-12-15
+
+The user requested the five-input proposal for Yassir's annex and section 4 of clustering.ipynb. Keep traveltime_clip, schoolsup, paid, higher and internet. Habits retains studytime, absences, freetime and activities. G3 is reserved for reporting. In both notebooks five K-means groups cover 649 students with silhouette 0.663 and identical named assignments. Section 4 checks recorded answers separately because the profiles miss 43 of 149 students without internet in the named group. The proposal has no recorded group approval for the other notebooks.
+
+## Family inputs revised on 2026-12-15
+
+The user approved parent_edu, famrel, famsize excluding the student and binary famsup. Remove home_support and internet from Family. Preserve prepared sizes and fill seven unknown famsup answers with the recorded mode (yes). School remains an indirect input through two parental education imputations. Grades are held out of Family.
+
+The Family annex, both final notebooks and cluster_combinations produced identical named K-means assignments across 649 IDs with four groups (250, 133, 156, 110). Two groups recover the support answer (silhouette 0.494 versus 0.359 for four). The Family annex reports mean ARI 0.724 for 20 subsample fits predicting the full cohort. clustering.ipynb retains its separate Ward fit (ARI 0.658 against K-means). Sections 5–8 of cluster_combinations now show 60 observed combinations, Family × Plans V 0.128 and Family × Habits V 0.059. Earlier combination results are historical.
+
 Entries are current unless marked otherwise. Setup entries are dated 2026-11-10; later decisions carry explicit dates. Evidence is the user's decisions and inspected source files where specified.
 
 ## School median for unknown parental education
@@ -200,3 +282,5 @@ Entries are current unless marked otherwise. Setup entries are dated 2026-11-10;
 - Decision: use explicit feature roles, named intermediate calculations, ordinary loops, short purpose-led cells and visible per-model fitting. Keep coding-source references outside the notebooks in memory/clustering-code-simplification.md.
 - Preserved: data, imputation, scaling, transformations, selected models/k, grids, seeds, starts, stability procedures, school denominators and substantive conclusions. The family label-matching count was replaced by the membership cross-tab and ARI; assignments are unchanged.
 - Evidence: fresh-kernel simplified runs passed 38 and 21 code cells. All 41 captured before/after result objects match within 1e-10; all seven chart PNG hashes are identical. Data and unrelated notebook hashes were preserved. Current cell map and exact source references are in the linked note. Native VS Code rendering and formal nbformat-schema validation were not performed.
+2026-12-15 — The user reserved Schools for comparing school profiles. Combine Family, Habits and Plans and support only. Keep GP/MS as reporting groups. In notebooks/cluster_combinations.ipynb sections 5–8, 649 students occupy 53 of 80 combinations and 34 of 100 grades below 10 occur in groups smaller than ten. G3 remains an input to Plans and support.
+

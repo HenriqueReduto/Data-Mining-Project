@@ -1,5 +1,47 @@
 # Plan: data understanding and preprocessing
 
+**16 December 2026 — Feature checks and model comparisons.** Updated feature checks and ran Background, Support and Habits independently in fresh local Jupyter kernels outside VS Code. All 103 code cells completed. The selected profile tables match final_clustering.ipynb. Next, explain how the three-group Habits fit combines students from H1 and H3 and why that matters for attendance support.
+
+**16 December 2026 — Habits profile names.** Applied the requested H1–H4 labels throughout `background_support_habits.ipynb`. All 61 code cells ran and numeric tables matched. Verified full labels in the heatmap, school comparison and health chart.
+
+**16 December 2026 — Four Habits groups.** Verified all 61 code cells, all three 19-feature tables and 16 Support × Habits combinations. Background, Support and screening results are unchanged. Interpret H4 using both socialising and alcohol ratings.
+
+**16 December 2026 — Support names.** Applied the requested S1–S4 labels to `background_support_habits.ipynb`. All 61 code cells ran and numeric tables matched. Checked the heatmap and school comparison labels.
+
+**16 December 2026 — Three Background profiles.** All 61 code cells ran in a fresh kernel. Verified the three profile tables against 649 students and checked the 20 Support × Habits combinations. B3 prompts 75 early check-ins. Evaluate the rule and the age benchmark on another cohort before use.
+
+**16 December 2026 — Four Support groups.** Verified all 61 cells, four Support profiles and 20 combinations for 649 students. Background and Habits profiles and the review lists are unchanged.
+
+**16 December 2026 — Age in Background.** Verified 61 code cells in a fresh kernel and reconciled three 19-feature tables. B4 flags 73 students and the G2 list covers 167. The exploratory age and failures rule requires evaluation on another cohort before use.
+
+**16 December 2026 — Cluster profile tables.** Sections 1.4, 2.4 and 3.4 show all 18 model features by profile. Verified all 61 code cells, 649 students per table, weighted means and unchanged model and support outputs.
+
+**16 December 2026 — Background living arrangements.** The selected model includes Pstatus. Section 1.4 tests only the two occupations. All 58 code cells ran successfully. Screening and support tables were verified.
+
+**16 December 2026 — Background sensitivity.** Section 1.4 compares four and seven inputs. All 58 code cells ran and the selected profiles, review lists and support tables were unchanged.
+
+**16 December 2026 — Paid lessons.** Moved paid lessons to Support and updated all three perspective headings in `background_support_habits.ipynb`. All 56 code cells passed. The review list is unchanged. Check individual answers because the Support profiles capture little variation in receipt of extra help.
+
+**16 December 2026 — Background, Support and Habits.** Created `notebooks/background_support_habits.ipynb` separately. Verified 56 code cells, all 649 records and 25 combinations. Review the equivalence of B4 to two or more prior failures and the limited information captured about school and family study support before interpreting the profiles. Input timing before G1 remains unconfirmed.
+
+**16 December 2026 — Student Background.** Removed `reason` and separated early B4 check-ins from G2 academic reviews. All 56 code cells ran in a fresh kernel. The updated list covers 168 students, including 90 of 100 below 10 in G3. Confirm when the seven background inputs were collected before using the early prompt in practice.
+
+**16 December 2026 — Habits & Activities.** Completed the eight-input refit and updated the 25 combinations in `three_perspectives.ipynb`. All 55 code cells ran in a fresh kernel. Review sections 3.5 and 3.6 to explain how missing occupation records affect the denominators and why the comparisons are descriptive.
+
+2026-12-16 — Updated three_perspectives.ipynb with Student Background, four Family inputs, ten Habits inputs, feature rationales and early review checks. All 53 code cells ran, all 25 pairs occur, and Student Background and Habits profile outputs are unchanged.
+
+2026-12-16 — Verified 50 cells in three_perspectives.ipynb including model diagnostics, four-input Family sensitivity check, pair stability, reconstruction, held-out grade errors, school differences and support checks. Profile tables and pair counts are unchanged.
+
+2026-12-16 — Section 4 of three_perspectives.ipynb uses 25 Family Context × Habits & Activities pairs for support planning. B4 is a separate review flag. Verified all 31 code cells and unchanged Student Background profile outputs.
+
+2026-12-16 — Completed the separate `notebooks/three_perspectives.ipynb` with 4 × 5 × 5 groups. Verified 32 code cells, all three sets of profile totals, the school splits, progression and G3 counts for 649 students.
+
+2026-12-16 — School Comparison uses 25 inputs with capped times. Verified 46 sequential code cells and both excluded features in the 34-row descriptive table.
+
+2026-12-16 — Final clustering uses four school profiles, five Family Background profiles and five Habits & Access profiles. All 46 code cells ran successfully. The 25 combinations reconcile with all four school profile totals.
+
+2026-12-15 — Restored five input-based school profiles in `notebooks/final_clustering.ipynb`. All 46 code cells ran in a fresh kernel. The separate grade experiment remains in `notebooks/aitest/school_grade_comparison.ipynb`.
+
 ## Context
 - Confirmed brief: `docs/project-brief.md`.
 - Rules and teaching workflow: `AGENTS.md`.
@@ -22,6 +64,38 @@
 - [ ] 10. Agree dashboard requirements and the next modelling objective with the user; update this plan while retaining completed history. Check: the dashboard has a practical school-use question and the modelling plan includes comparison and validation.
 
 ## Next action
+
+2026-12-15 — Adopted the three school profiles. Section 4.4 of final_clustering.ipynb compares all 25 combinations with the profiles and shows Underperforming counts, rates and GP/MS splits. All 46 code cells passed. Review coverage of outreach using actual grades across profiles.
+
+2026-12-15 — First three-group School Comparison test in final_clustering.ipynb. All 41 cells ran. Review relative grade names and overlap. Family and Habits & Access remain at five groups each.
+
+2026-12-15 — The user selected five Family clusters. The final notebook now uses five clusters per focused model. All 41 cells ran, all 25 combinations occur and the school counts match the reference. Review the support interpretation in section 4.
+
+2026-12-15 — StandardScaler now replaces the earlier MinMax run in final_clustering.ipynb. All 41 cells passed, both caps checked, five plots reviewed and school shares unchanged. Review the four versus five Family group trade-off and the weak separation of Habits & Access before finalising the interpretation.
+
+2026-12-15 — Completed the two-profile final notebook through section 5. All 41 code cells ran in a fresh local kernel. Checked the five plots, school comparison against clustering.ipynb and coverage of all 649 IDs. Review the four and five group choices with the group, particularly the exact replication by five binary answers and the stability trade-off for the fifth Habits & Access profile.
+
+2026-12-15 — final_clustering.ipynb uses within-school modes for categorical answers, school median for the derived parental education score and MinMax scaling for the two focused models. The broad comparison matches the earlier counts. Review the four-way split driven by famsup and nursery, then compare candidate profile meanings and stability before selecting counts and completing sections 4–5.
+
+2026-12-15 — Added a Markdown feature map to final_clustering.ipynb. Retain the 27-feature school comparison and review the proposed roles for the three focused models before coding. G3 is the primary post-fit outcome and school is the comparison variable.
+
+2026-12-15 — The objective in final_clustering.ipynb is to reduce dimensionality so schools can more easily decide what support to offer and who may benefit. Next, organise the analysis around those decisions. Keep feature counts and information preservation as supporting methodological details.
+
+2026-12-15 — Start the final story in notebooks/final_clustering.ipynb. The first draft contains the index and six provisional headings only. Next, define the subsections and decide which existing results belong in each section before adapting code.
+
+2026-12-15 — The requested five-input Access and support update now includes cluster_combinations.ipynb. All 649 access assignments match both source notebooks. Review the 77 observed combinations and the 38 students below 10 outside the large-group ranking. The two final variants remain separate.
+
+2026-12-15 — Yassir’s Access and support proposal is implemented in clustering.ipynb and clustering/yassir_school_impact.ipynb. The 649 assignments matched across fresh kernels. Group approval for wider adoption remains pending. The combinations and two final variants still reflect the earlier ten-input model. Recompute those results if adopted.
+
+2026-12-15 — Revised Family inputs supersede earlier combination counts. The five notebooks ran in fresh kernels. Review whether the support split alone (k=2) or the more detailed but less stable k=4 is appropriate for the report. The current K-means analysis retains k=4 and yields 60 of 80 combinations.
+
+2026-12-15 — The three-perspective analysis supersedes the four-way results below. Review the 53 observed combinations in notebooks/cluster_combinations.ipynb. Schools is reserved for school comparisons. The 15 code cells passed in a fresh kernel.
+
+2026-12-15 — Section 9 of notebooks/cluster_combinations.ipynb now reports grades and GP/MS counts for all 400 combinations. Fresh kernel checks passed. Of 100 students below 10, 69 belong to groups smaller than ten. Review coverage before considering any support criteria.
+
+2026-12-15 — Added a 20 × 20 count heatmap in section 6 of notebooks/cluster_combinations.ipynb. The fresh run matched all 139 observed counts, 261 zeros and 649 students. Inspected outputs/cluster_combinations.png.
+
+2026-12-15 — Reviewed four-perspective overlap in notebooks/cluster_combinations.ipynb. Fresh Python 3.13.17 Jupyter run on 649 unique rows found 139 of 400 combinations (52 singletons). Next, review the Schools × Habits percentages alongside their shared inputs before drawing conclusions.
 Current focus (2026-12-15, school comparison k=4): notebooks/clustering/henrique_school_differences_Claude.ipynb rebuilt at the user's request: 28 features with total_alc, all available models compared at k=2-8, purity search and per-school clustering removed, K-means k=4 chosen by the user, with a justification that the 28-feature set itself lowers stability (no comparison with the earlier 7-feature set shown, at the user's request). All 10 code cells passed in fresh Python 3.14.10 kernels from the project root, notebooks/ and notebooks/clustering/, outside VS Code; outputs saved and figures inspected. Details in memory/decisions.md. Next: user reruns in VS Code; decide whether it replaces the annex in final_clustering.ipynb, which still uses the seven-feature k=5 model.
 
 Current focus (2026-12-10, school-pure cluster experiment): User redirected the perspective to test whether a cluster can contain students from only one school. Built notebooks/aitest/school_pure_clusters_all_students.ipynb and notebooks/aitest/school_pure_clusters_within_school.ipynb (user-validated rules: 100% purity target, 90% fallback; minimum 10% of the specific school, 43 GP / 23 MS; all features except school and reason, G3 only; preprocessing unchanged; K-means, Ward/average/complete, spectral, SOM prototype clustering, K-Prototypes, k=2-15; no density/soft models; within-school placement by 95th-percentile radius; no permutation test or decision tree). kmodes 0.12.2 installed with pip --user at user approval. Findings: all-students - no 100% cluster; six 90% clusters, all GP; best K-Prototypes k=8 (43 GP + 1 MS, 97.7%) driven by high absences (MS max 12), unstable (Jaccard 0.588); best MS 83.3%. Within-school - no cluster reaches 90%; best GP 69.4%, MS 41.8%; unstable. Both executed fresh with Python 3.14.10 outside VS Code (11 and 10 code cells). Decision 2026-12-10: the user chose to keep both notebooks as experiments in notebooks/aitest/; they do not enter the final school-comparison notebook or report. Next: user reviews the notebooks.
