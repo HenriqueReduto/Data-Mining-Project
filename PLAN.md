@@ -1,3 +1,5 @@
+**17 December 2026 ? School-specific perspectives.** Created `notebooks/clustering/school_specific_perspectives.ipynb` at the user's request. Fits GP and MS independently for Background, Support and Habits; compares K-means/Ward at 3?5 groups with fixed-preparation resampling, original-unit profiles and pooled-reference agreement. Shared scaling preserves comparability. Reference counts remain provisional; all 16 code cells passed sequentially in a fresh assistant Python process, with saved tables and chart outputs and successful CSV exports. Syntax, unique cell IDs and Markdown introductions passed. This is not a Jupyter or selected VS Code kernel validation. Existing notebooks preserved.
+
 # Plan: data understanding and preprocessing
 
 **16 December 2026 — Feature checks and model comparisons.** Updated feature checks and ran Background, Support and Habits independently in fresh local Jupyter kernels outside VS Code. All 103 code cells completed. The selected profile tables match final_clustering.ipynb. Next, explain how the three-group Habits fit combines students from H1 and H3 and why that matters for attendance support.
