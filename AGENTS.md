@@ -1,5 +1,8 @@
 # Project instructions
 
+## Current workflow (18 December 2026)
+The active solution is `notebooks/final/01_data_preprocessing.ipynb`, `02_data_exploration.ipynb` (post-preprocessing associations and patterns; built 18 December), and `03_final_clustering.ipynb`. Run 01 from `notebooks/final/` to generate `data/processed/student_data_clean.csv`; 02 and 03 already read it. When working on other clustering notebooks, switch their input to this new CSV too. Read the consolidated `memory/decisions.md` for current treatments and limitations. Older notebook paths and model selections below are historical where they conflict with this update.
+
 ## Read before working
 This is a student-clustering coursework project and a guided Python learning project.
 - Read `README.md` for the workspace map, commands, private data locations, and generated outputs.
