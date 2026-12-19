@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student support dashboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%233777ff' d='M0 0h8v8H0z'/%3E%3Cpath fill='%2310e272' d='M2 1h1v1H2zM3 2h1v1H3zM4 3h1v2H4zM3 5h1v1H3zM2 6h1v1H2z'/%3E%3C/svg%3E">
+<!-- Mazer 2.3.1 by Ahmad Saugi (MIT licence) gives the layout, cards, buttons and icons. style.css loads it and adds the rest. -->
+<link rel="stylesheet" href="style.css">
+<script>
+// Use the saved theme, or the theme of the computer, before the page is drawn.
+document.documentElement.dataset.bsTheme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="sidebar"><div class="sidebar-wrapper">
+    <div class="sidebar-header">
+      <img class="logo" src="nova/logo-white.png" alt="NOVA IMS Information Management School">
+      <div class="brand">Student support</div>
+      <div class="theme"><i class="bi bi-sun" aria-hidden="true"></i><div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="dark" aria-label="Dark theme"></div><i class="bi bi-moon" aria-hidden="true"></i></div>
+    </div>
+    <div class="sidebar-menu"><ul class="menu" role="tablist" aria-label="Pages" aria-orientation="vertical">
+      <li class="sidebar-title" role="presentation">Menu</li>
+      <li class="sidebar-item active" role="presentation"><button class="sidebar-link" role="tab" data-tab="profiles" aria-selected="true" aria-expanded="false"><i class="bi bi-grid-fill"></i><span>Profiles</span><i class="bi bi-chevron-down arrow"></i></button></li>
+      <li class="sidebar-item sub" role="presentation" hidden><button class="sidebar-link" role="tab" data-tab="progression" aria-selected="false"><i class="bi bi-graph-up-arrow"></i><span>Grade progression</span></button></li>
+      <li class="sidebar-item sub" role="presentation" hidden><button class="sidebar-link" role="tab" data-tab="details" aria-selected="false"><i class="bi bi-person-lines-fill"></i><span>Student details</span></button></li>
+      <li class="sidebar-item" role="presentation"><button class="sidebar-link" role="tab" data-tab="contact" aria-selected="false"><i class="bi bi-calendar-check-fill"></i><span>Early contact</span></button></li>
+      <li class="sidebar-item" role="presentation"><button class="sidebar-link" role="tab" data-tab="student" aria-selected="false"><i class="bi bi-person-plus-fill"></i><span>New student</span></button></li>
+      <li class="sidebar-item" role="presentation"><button class="sidebar-link" role="tab" data-tab="presentation" aria-selected="false"><i class="bi bi-easel-fill"></i><span>Overview</span></button></li>
+    </ul></div>
+    <!-- The pixel pattern of the NOVA IMS slides -->
+    <svg class="pixels" viewBox="0 0 334 652" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M0 0h40v32h-40zM41 33h130v65h-130zM171 98h65v65h-65zM0 130h105v65h-105zM106 196h65v65h-65zM236 163h65v130h-65zM171 261h65v130h-65zM301 293h33v65h-33zM236 359h65v130h-65zM106 391h65v65h-65zM0 456h105v65h-105zM171 489h65v65h-65zM41 554h130v65h-130zM0 619h40v33h-40z"/></svg>
+  </div></div>
+  <div class="sidebar-backdrop" id="backdrop" hidden></div>
+
+  <main id="main">
+    <div class="topbar d-xl-none"><button id="burger" aria-label="Open the menu"><i class="bi bi-list"></i></button><img class="logo" src="nova/logo-white.png" alt="NOVA IMS"></div>
+    <p class="alert alert-danger" id="problem" role="alert" hidden></p>
+
+    <!-- Profiles: every student is one dot. Dots on the left, filters on the right. -->
+    <section id="profiles">
+      <div class="page-heading"><h1 class="h3">Student profiles</h1><p><b id="n_students"></b> students selected · <span id="context"></span></p></div>
+      <div class="row stats">
+        <div class="col-6 col-xxl-3"><div class="card"><div class="card-body"><div class="stats-icon red"><i class="bi bi-flag-fill"></i></div>
+          <div><h2>Grade below 10</h2><b id="n_below_10"></b><small id="all_below_10"></small></div></div></div></div>
+        <div class="col-6 col-xxl-3"><div class="card"><div class="card-body"><div class="stats-icon purple"><i class="bi bi-mortarboard-fill"></i></div>
+          <div><h2>Mean final grade</h2><b id="n_mean_g3"></b><small id="all_mean_g3"></small></div></div></div></div>
+        <div class="col-6 col-xxl-3"><div class="card"><div class="card-body"><div class="stats-icon blue"><i class="bi bi-calendar-x-fill"></i></div>
+          <div><h2>Mean absences</h2><b id="n_mean_absences"></b><small id="all_mean_absences"></small></div></div></div></div>
+        <div class="col-6 col-xxl-3"><div class="card"><div class="card-body"><div class="stats-icon green"><i class="bi bi-clock-fill"></i></div>
+          <div><h2>Median weekly study</h2><b id="n_median_study"></b><small id="all_median_study"></small></div></div></div></div>
+      </div>
+      <p class="alert alert-light-warning" id="small" hidden>Fewer than 20 students are selected, so a few students can change these numbers a lot.</p>
+      <div class="row">
+        <div class="col-12 col-lg-8 col-xxl-9">
+          <div class="card">
+            <div class="card-header"><h4 id="chartTitle"></h4></div>
+            <div class="card-body">
+              <div class="controls dot-controls">
+                <div class="choice"><span>Arrange by</span><div class="btn-group btn-group-sm" id="arrange">
+                  <button class="btn btn-outline-primary active" data-value="grade" aria-pressed="true">Final grade</button><button class="btn btn-outline-primary" data-value="profile" aria-pressed="false">Profile</button><button class="btn btn-outline-primary" data-value="g2_change" aria-pressed="false">G1 to G2</button><button class="btn btn-outline-primary" data-value="g3_change" aria-pressed="false">AVG (G1, G2) to G3</button></div></div>
+                <div class="choice"><span>Colour by</span><div class="btn-group btn-group-sm" id="colour">
+                  <button class="btn btn-outline-primary active" data-value="Background" aria-pressed="true">Background</button><button class="btn btn-outline-primary" data-value="Access" aria-pressed="false">Access</button><button class="btn btn-outline-primary" data-value="Habits" aria-pressed="false">Habits</button></div></div>
+              </div>
+              <div class="stage" id="stage"><svg id="dots" role="img"></svg><div id="labels"></div></div>
+              <p class="axis-title" id="axisTitle"></p>
+              <p class="small-text mb-0" id="caption"></p>
+            </div>
+          </div>
+          <div class="card"><div class="card-header"><h4>Possible support</h4></div><div class="card-body offers" id="offers"></div></div>
+        </div>
+        <div class="col-12 col-lg-4 col-xxl-3">
+          <div class="card">
+            <div class="card-header"><h4>Filters</h4></div>
+            <div class="card-body">
+              <label class="field">School<select class="form-select" id="school"><option value="">Both schools</option><option>GP</option><option>MS</option></select></label>
+              <div id="bars"></div>
+              <button class="btn btn-outline-primary w-100" id="clear">Clear filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heat map of every combination of the three perspectives: final grades below 10 or grade progression -->
+      <div class="card">
+        <div class="card-header"><h4>Heat map of all perspectives combined</h4></div>
+        <div class="card-body">
+          <div class="controls">
+            <div class="choice"><span>Show</span><div class="btn-group btn-group-sm" id="measure">
+              <button class="btn btn-outline-primary active" data-value="below_10" aria-pressed="true">Final grade below 10</button><button class="btn btn-outline-primary" data-value="g2_change" aria-pressed="false">G1 to G2</button><button class="btn btn-outline-primary" data-value="g3_change" aria-pressed="false">AVG (G1, G2) to G3</button></div></div>
+            <p class="legend mb-0" id="mapScale"><span>Mean went down</span><span class="ramp" aria-hidden="true"></span><span>Mean went up</span><span>Full colour from 1 grade point</span></p>
+          </div>
+          <p class="small-text" id="mapText"></p>
+          <div id="combinedMap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grade progression: how the grades of each cluster moved, one card per perspective. -->
+    <section id="progression" hidden>
+      <div class="page-heading"><h1 class="h3">Grade progression by cluster</h1><p>How the mean grade of each cluster moved, and how many of its students went down, stayed the same or went up</p></div>
+      <div class="card"><div class="card-body controls">
+        <div class="choice"><span>Progression from</span><div class="btn-group" id="step">
+          <button class="btn btn-outline-primary active" data-value="g2" aria-pressed="true">G1 to G2</button><button class="btn btn-outline-primary" data-value="g3" aria-pressed="false">Average of G1 and G2 to G3</button></div></div>
+        <p class="legend mb-0"><span><i class="pen down"></i>Went down</span><span><i class="pen same"></i>Same grade</span><span><i class="pen up"></i>Went up</span></p>
+      </div></div>
+      <div id="progressionCards"></div>
+      <p class="small-text">The bars show the mean change of each cluster and use the same scale everywhere. The last column counts students whose later grade is 0, because a few of them can pull a mean down. Grades were not used to build the clusters.</p>
+    </section>
+
+    <!-- Student details: all the information and the three profiles of one student. -->
+    <section id="details" hidden>
+      <div class="page-heading"><h1 class="h3" id="detailsTitle"></h1><p id="detailsText"></p></div>
+      <div class="card"><div class="card-body filters">
+        <label class="field">Student ID<input class="form-control" id="studentId" type="number" min="0" value="0"></label>
+        <div class="btn-group"><button class="btn btn-outline-primary" id="previous"><i class="bi bi-chevron-left" aria-hidden="true"></i> Previous</button><button class="btn btn-outline-primary" id="next">Next <i class="bi bi-chevron-right" aria-hidden="true"></i></button></div>
+        <p class="small-text mb-0">You can also click a dot on the Profiles page or a student in the Early contact list.</p>
+      </div></div>
+      <div class="row">
+        <div class="col-12 col-xxl-5"><div class="card"><div class="card-header"><h4>Grades</h4></div><div class="card-body" id="gradeChart"></div></div></div>
+        <div class="col-12 col-xxl-7"><div class="card"><div class="card-header"><h4>Not used for the clusters</h4></div><div class="card-body facts wide-facts" id="facts_Other"></div></div></div>
+      </div>
+      <div class="row" id="studentProfiles"></div>
+      <p class="small-text">Values come from the clean data of notebook 01, where some missing answers were already filled. On each line, the dot is this student and the dashed mark is the mean of all students.</p>
+    </section>
+
+    <!-- Early contact: choose the number of meetings and see who they reach. -->
+    <section id="contact" hidden>
+      <div class="page-heading"><h1 class="h3" id="contactTitle"></h1><p id="rule"></p></div>
+      <div class="card">
+        <div class="card-header"><h4>Meetings</h4></div>
+        <div class="card-body">
+          <div class="filters">
+            <div class="field">Prioritise by<div class="btn-group" id="moment">
+              <button class="btn btn-outline-primary active" data-value="start" aria-pressed="true">More prior failures</button><button class="btn btn-outline-primary" data-value="g1" aria-pressed="false">G1 below 10</button></div></div>
+            <label class="field">School<select class="form-select" id="contactSchool"><option value="">Both schools</option><option>GP</option><option>MS</option></select></label>
+            <label class="field wide">Meetings available<span class="slide"><input class="form-range" id="slider" type="range" min="1" value="30" aria-label="Meetings available"><input class="form-control" id="places" type="number" min="1" max="649" value="30" aria-label="Meetings available, exact number"></span></label>
+          </div>
+          <div class="queue" id="queue" aria-hidden="true"></div>
+          <p class="legend mb-0" id="queueLegend"></p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><h4>Students to contact first</h4></div>
+        <div class="card-body">
+          <div class="codes" id="codes"></div>
+          <div class="scroll"><table class="table table-hover mb-0" id="list"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New student: the result follows the answers. -->
+    <section id="student" hidden>
+      <div class="page-heading"><h1 class="h3">Closest profiles for a new student</h1>
+        <p>The result changes with every answer. Confirm the answers with the student before offering support.</p></div>
+      <div class="row">
+        <div class="col-12 col-xxl-7"><form id="form"><div id="fields"></div></form></div>
+        <div class="col-12 col-xxl-5"><div class="result" id="result" aria-live="polite"></div></div>
+      </div>
+    </section>
+
+    <!-- Overview: the slides of notebooks 01 and 02, one at a time. -->
+    <section id="presentation" hidden>
+      <div class="page-heading"><h1 class="h3">Overview</h1><p>Use the arrow keys or the buttons to change slide. Press Esc to leave full screen</p></div>
+      <div class="controls slide-controls">
+        <div class="btn-group" id="part"></div>
+        <button class="btn btn-outline-primary" id="fullscreen"><i class="bi bi-arrows-fullscreen"></i> Full screen</button>
+      </div>
+      <div class="card deck" id="deck">
+        <div id="slide" aria-live="polite"></div>
+        <div class="deck-foot"><span id="slideSource"></span><span id="slideNumber"></span>
+          <div class="btn-group"><button class="btn btn-outline-primary" id="slideBack" aria-label="Previous slide"><i class="bi bi-chevron-left"></i></button><button class="btn btn-outline-primary" id="slideNext" aria-label="Next slide"><i class="bi bi-chevron-right"></i></button></div></div>
+      </div>
+    </section>
+    <footer class="small-text">Group 8 for Data Mining I - NOVA IMS. Template based on Mazer by Ahmad Saugi (MIT licence).</footer>
+  </main>
+</div>
+<div id="tip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
