@@ -8,7 +8,7 @@ import pandas as pd
 from sklearn.cluster import KMeans
 from sklearn.preprocessing import StandardScaler
 
-CSV_FILE = Path(__file__).resolve().parents[3] / 'data/processed/student_data_clean.csv'
+CSV_FILE = Path(__file__).resolve().parents[1] / 'data/processed/student_data_clean.csv'
 SEED = 42
 CLOSE_LIMIT = 0.9    # show a second profile when the nearest group is almost as far as the second
 

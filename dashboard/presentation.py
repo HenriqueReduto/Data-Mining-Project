@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 import profiles
 
-RAW_FILE = Path(__file__).resolve().parents[3] / 'data/raw/student_data.csv'
+RAW_FILE = Path(__file__).resolve().parents[1] / 'data/raw/student_data.csv'
 RATINGS = ['famrel', 'freetime', 'goout', 'Dalc', 'Walc', 'health']
 YES_NO = ['schoolsup', 'famsup', 'paid', 'activities', 'nursery', 'higher', 'internet', 'romantic']
 CATEGORIES = ['sex', 'address', 'Pstatus', 'Mjob', 'Fjob', 'reason', 'guardian']
