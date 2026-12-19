@@ -114,11 +114,3 @@ every cluster name using observed profile statistics. Keep final features, membe
 and counts 3/4/4. Naming explanations qualify unsupported implications in retained names
 without introducing interventions, which remain deferred to the interpretation notebook.
 Spectral remains the Habits alternative; the Ward test did not authorise replacement.
-
-## 19 December — Practical outcome in 04_interpretation
-
-The user narrowed 04 to the analysis that precedes an interactive dashboard of cluster profiles and key indicators. The new-student assignment tool and the capacity simulation were removed. 04 keeps the profile interpretation, the Access × Habits combinations and the support decision framework (B3 at enrolment, then a grade review when the latest grade is below 10), and adds per-profile indicator tables. No interactive packages are installed; building the dashboard will need an approved install.
-
-At the user's request, 04 compares B3 with a simple failures flag. Every B3 student has a prior failure; the flag (failures ≥ 1, 98 students) includes 23 students outside B3, 10 of whom finished below 10. The flag is almost as precise (48.0% versus 49.3% finishing below 10) and reaches more of the 100 (47 versus 37). The framework still uses B3; whether to switch its first step to the failures flag is open for the group.
-
-The user applied the 03_clustering_analysis reference rules to 04: mention only 01, 02 and 03_clustering_analysis, never 03_final_clustering (its section-4 findings are recomputed in 04), and cite no course material. Implementation references (scikit-learn, SciPy) are allowed.
