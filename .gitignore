@@ -14,3 +14,4 @@ logs/*.log
 /docs/references/private/
 /labs/
 /outputs/
+.agentbridge/

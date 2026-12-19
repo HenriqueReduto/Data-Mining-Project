@@ -85,3 +85,40 @@ The user subsequently restricted Section 3.2 to age only. Removed its sex-based 
 ## 18 December — Keep unknown categories visible in exploration
 
 The user rejected excluding unknowns from the descriptive analysis. Retain them as explicit groups in tables and as response categories in Cramér's V, without guessing their answers. Preserve raw CSV codes; in the table copy, display sex/Pstatus U as unknown while address U remains urban. Education/aspiration tables include unknown education and unknown plans, with percentages using each full group. Ordered correlations cannot rank unknown education, so those calculations still use available ordered pairs. The user left the existing grade-plot handling in place and subsequently requested removing all Unknowns annotations from plots; correlation charts must have no unknown-count labels. This supersedes the earlier known-only categorical and table comparisons and the earlier plot-count annotation preference. No change to 01 or 03 was requested.
+
+## 19 December — Separate model analysis from educational interpretation
+
+The user requested a new notebook following 03's Background–Access–Habits structure, below 100 cells. Preserve the existing features, preparation, K-Means settings, counts 3/4/4 and original cluster names. Compare K-Prototypes across perspectives, keep Ward for Background/Access and Spectral for Habits, and add brief DBSCAN/HDBSCAN comparisons with coverage and noise. Report all predeclared density settings rather than filtering to the K-Means count. Include cluster-level overlap, neighbouring-count cross-tabs, post-fit grades and both signed grade differences, and school counts/within-school percentages. Keep the original 03 unchanged. The new draft contains statistical profiles and methodological findings; support recommendations and educational interpretation belong in a later 04 notebook. The retained names do not establish unmeasured individual circumstances. The user subsequently specified `access`/`access_*` for internal code identifiers in the new notebook; preserve recorded column names such as `famsup`/`schoolsup` and the original cluster-name strings.
+
+## 19 December ? Use Cao initialization for K-Prototypes
+
+The user explicitly replaced Huang with Cao in the new clustering-analysis notebook. Apply this to both the full fit and sample refits. Keep existing features, final K-Means counts/names, starts and sampling budgets unchanged. Cao follows the inspected Practical 4 implementation; it is not claimed to be theoretically optimal for this dataset. Updated comparison evidence is in `clustering-analysis-2026-12-19.md`.
+
+## 19 December — Self-contained references in the clustering-analysis notebook
+
+The user decided that `notebooks/final/03_clustering_analysis.ipynb` may mention only `01_data_preprocessing.ipynb` and `02_data_exploration.ipynb`. No other notebook may be named or implied: no previous/reference 03, no "source notebook", no later interpretation notebook. Write its text so it stands on its own, without wording that only makes sense relative to an earlier version (for example "existing", "remain", "preserved").
+
+The user also decided that this notebook must not cite course material: no Practicals, labs, lecture PDFs or links to `memory/course-reference/`. Implementation references (kmodes, scikit-learn) may remain. This is an explicit user override of the general `AGENTS.md` rule to cite externally sourced methods, scoped to this notebook only; course mappings remain in memory notes for the group's own use.
+
+## 19 December — Access codes and the corrected A1 name
+
+The user set the Access codes to **A1–A4** (not SX or AX). A1's name is corrected from "No Support Constrains" to **"A1 No Support Constraints"**; the other ten cluster names are unchanged. Memberships and the 3/4/4 counts are unaffected. Each perspective has a naming-conclusion cell explaining every name from its profile means, including the rule used to assign it.
+
+## 19 December — Streamline the clustering notebook and explain names
+
+The user approved applying all six planned changes: Cao in full/sample K-Prototypes
+fits; Access codes A1–A4 (see the entry above); remove all DBSCAN/HDBSCAN
+sections and dependencies; remove previous-03 references from the notebook; remove
+local-versus-pooled clustering/ARI while keeping school counts and shares; and explain
+every cluster name using observed profile statistics. Keep final features, memberships
+and counts 3/4/4. Naming explanations qualify unsupported implications in retained names
+without introducing interventions, which remain deferred to the interpretation notebook.
+Spectral remains the Habits alternative; the Ward test did not authorise replacement.
+
+## 19 December — Practical outcome in 04_interpretation
+
+The user narrowed 04 to the analysis that precedes an interactive dashboard of cluster profiles and key indicators. The new-student assignment tool and the capacity simulation were removed. 04 keeps the profile interpretation, the Access × Habits combinations and the support decision framework (B3 at enrolment, then a grade review when the latest grade is below 10), and adds per-profile indicator tables. No interactive packages are installed; building the dashboard will need an approved install.
+
+At the user's request, 04 compares B3 with a simple failures flag. Every B3 student has a prior failure; the flag (failures ≥ 1, 98 students) includes 23 students outside B3, 10 of whom finished below 10. The flag is almost as precise (48.0% versus 49.3% finishing below 10) and reaches more of the 100 (47 versus 37). The framework still uses B3; whether to switch its first step to the failures flag is open for the group.
+
+The user applied the 03_clustering_analysis reference rules to 04: mention only 01, 02 and 03_clustering_analysis, never 03_final_clustering (its section-4 findings are recomputed in 04), and cite no course material. Implementation references (scikit-learn, SciPy) are allowed.
