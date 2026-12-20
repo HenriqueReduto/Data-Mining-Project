@@ -412,11 +412,11 @@ function openStudent(id) {
 }
 
 // ---------- Overview page ----------
-// Every slide has a title and short text. The figure is bars, a table, scatterplots, a heatmap or text columns.
+// Every slide has a title and short text. The figure is bars, a table, scatterplots, heat maps, an image or text columns.
 let slides = [], slideAt = 0;
 const barsHtml = panel => `<div class="panel"><h3>${panel.title}</h3>` + panel.bars.map(b => `<div class="slide-bar"><span>${b.label}${b.note ? `<small>${b.note}</small>` : ''}</span>
   <div><i class="${b.strong ? 'strong' : ''}" style="width:${80 * b.value / panel.max}%"></i><b>${b.text}</b></div></div>`).join('') + '</div>';
-const tableHtml = t => `<div class="slide-scroll"><table class="slide-table"><thead><tr>${t.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
+const tableHtml = t => `<div class="slide-scroll"><table class="slide-table ${t.plain ? 'plain' : ''} ${t.compact ? 'compact' : ''} ${t.dense ? 'dense' : ''} ${t.pairs ? 'pairs' : ''}"><thead><tr>${t.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
   t.rows.map(row => `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('') + '</tbody></table></div>';
 const columnsHtml = columns => columns.map(c => `<div class="panel"><h3>${c.title}</h3><ul>${c.items.map(item => `<li>${item}</li>`).join('')}</ul></div>`).join('');
 
@@ -430,32 +430,47 @@ function scatterHtml(plot) {
     `<text class="axis" x="${x(10)}" y="427" text-anchor="middle">${plot.x}</text></svg></div>`;
 }
 
-// Blue cells are positive and red cells are negative. A stronger colour means a stronger correlation.
-function heatHtml(heat) {
-  const cell = v => `<i class="${Math.abs(v) > 0.7 ? 'dark' : ''}" style="--part:${Math.round(Math.abs(v) * 100)}%;--hue:var(--${v < 0 ? 'pen3' : 'pen1'})">${v.toFixed(2).replace('-', '−').replace('−0.00', '0.00')}</i>`;
-  return `<div class="slide-scroll"><div class="heat" style="--n:${heat.names.length}" role="img" aria-label="Spearman correlations between ${heat.names.length} features"><span></span>${heat.names.map(n => `<span class="top">${n}</span>`).join('')}` +
-    heat.names.map((name, i) => `<span>${name}</span>${heat.values[i].map(cell).join('')}`).join('') + '</div></div>';
+// Small heat maps with one row per Access group and one column per Habits group.
+const mapsHtml = maps => maps.list.map(map => `<div class="panel ${map.change ? 'change-map' : ''}"><h3>${map.title}</h3><div class="low-map slide-map"><span></span>` +
+  maps.columns.map(column => `<span class="low-top">${column}</span>`).join('') + maps.rows.map(row => `<span class="low-side">${row}</span>` + maps.columns.map(column => {
+    const cell = map.cells.find(c => c.row === row && c.column === column);
+    return cell ? `<div class="low-cell ${cell.part > 85 ? 'full' : ''} ${cell.most ? 'most' : ''}" style="--part:${cell.part}%;--hue:var(${cell.down ? '--pen3' : '--action'})"><b>${cell.main}</b><small>${cell.note}</small></div>`
+      : '<div class="low-cell empty"><small>none</small></div>';
+  }).join('')).join('') + '</div></div>').join('');
+
+// Title cards follow the green slides of NOVA IMS. The pixel pattern is on the right of the cover and the last slide, and on the left of a section.
+const PIXELS = {
+  cover: ['793 0 663 819', 'xMaxYMid', 'M1049 0h205v100h-205zM1356 0h100v100h-100zM947 100h102v103h-102zM1151 152h305v102h-305zM844 203h103v205h-103zM1049 254h102v103h-102zM947 357h102v205h-102zM793 408h51v103h-51zM844 511h103v205h-103zM1049 562h102v103h-102zM1151 665h305v102h-305zM947 716h102v103h-102z'],
+  thanks: ['733 0 723 819', 'xMaxYMin', 'M733 0h33v32h-33zM766 32h66v131h-66zM832 0h66v65h-66zM898 65h65v65h-65zM963 130h197v66h-197zM1160 65h66v65h-66zM1226 0h65v65h-65zM1291 32h66v131h-66zM1357 0h32v32h-32zM832 163h66v66h-66zM1226 163h65v66h-65zM898 229h131v65h-131zM1094 229h132v65h-132zM1029 294h65v33h-65z'],
+  section: ['0 -84 334 819', 'xMinYMid', document.querySelector('.pixels path').getAttribute('d')]
+};
+function cardHtml(s) {
+  const [box, side, path] = PIXELS[s.card], logo = '<img class="card-logo" src="nova/logo-white.png" alt="NOVA IMS Information Management School">';
+  return `<svg class="card-pixels" viewBox="${box}" preserveAspectRatio="${side}" aria-hidden="true"><path d="${path}"/></svg>${logo}<div class="card-title">` +
+    (s.number ? `<b>${s.number}</b>` : '') + `<h2>${s.title}</h2><p>${s.subtitle}</p></div>` + (s.students ? `<ul>${s.students.map(student => `<li>${student}</li>`).join('')}</ul>` : '');
 }
 
 function showSlide(number) {
   slideAt = Math.max(0, Math.min(number, slides.length - 1));
   const s = slides[slideAt];
-  const figure = s.panels ? s.panels.map(barsHtml).join('') : s.table ? tableHtml(s.table) : s.scatter ? s.scatter.map(scatterHtml).join('') : s.heat ? heatHtml(s.heat) : columnsHtml(s.columns);
-  get('slide').innerHTML = `<div class="slide-text"><h2>${s.title}</h2>${s.text.map(t => `<p>${t}</p>`).join('')}</div><div class="figure ${s.table ? 'has-table' : ''}">${figure}</div>`;
-  get('slide').className = s.table ? 'wide' : s.columns ? 'wide text-only' : '';
-  get('slideSource').textContent = `${s.part} · ${s.source}`;
+  get('deck').classList.toggle('title-card', Boolean(s.card));
+  get('deck').classList.toggle('white-card', s.card === 'thanks');
+  const figure = s.card ? '' : s.panels ? s.panels.map(barsHtml).join('') : s.table ? tableHtml(s.table) : s.scatter ? s.scatter.map(scatterHtml).join('') : s.maps ? mapsHtml(s.maps) : s.image ? `<img class="slide-image" src="${s.image.file}" alt="${s.image.text}">` : columnsHtml(s.columns);
+  get('slide').innerHTML = s.card ? cardHtml(s) : `<div class="slide-text"><h2>${s.title}</h2>${s.text.map(t => `<p>${t}</p>`).join('')}</div><div class="figure ${s.table ? 'has-table' : ''}">${figure}</div>`;
+  get('slide').className = s.card || (s.table ? 'wide' : s.columns ? 'wide text-only' : s.maps || s.panels?.length === 3 ? 'wide three' : s.image ? 'map' : '');
+  get('slideSource').textContent = s.card ? 'NOVA IMS | Data Mining I' : `${s.part} · ${s.source}`;
   get('slideNumber').textContent = `${slideAt + 1} of ${slides.length}`;
   get('slideBack').disabled = slideAt === 0;
   get('slideNext').disabled = slideAt === slides.length - 1;
   press('part', s.part);
 }
 
-// Load the slides once. The part buttons open the first slide of each notebook.
+// Load the slides once. The part buttons open the title card of each part. The cover and the last slide have no button.
 async function loadSlides() {
   const parts = await ask('/api/slides');
   if (!parts) return;
   slides = Object.entries(parts).flatMap(([part, list]) => list.map(s => ({...s, part})));
-  get('part').innerHTML = Object.keys(parts).map(part => `<button class="btn btn-outline-primary" data-value="${part}">${part}</button>`).join('');
+  get('part').innerHTML = Object.keys(parts).filter(part => !['Cover', 'End'].includes(part)).map(part => `<button class="btn btn-outline-primary" data-value="${part}">${part}</button>`).join('');
   choose('part', part => showSlide(slides.findIndex(s => s.part === part)));
   showSlide(0);
 }

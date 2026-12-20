@@ -259,7 +259,14 @@ html[data-bs-theme=dark] .form-select { --bs-form-select-bg-img: url("data:image
 .slide-table { width: 100%; font-size: calc(var(--size) * 1.05); }
 .slide-table th { color: var(--soft); font-size: 0.85em; font-weight: 600; }
 .slide-table :is(th, td) { padding: 0.6em 1.25em 0.6em 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-.slide-table td:is(:first-child, :nth-child(3)) { color: var(--strong); font-weight: 700; }
+.slide-table.compact { width: auto; min-width: 60%; }
+.slide-table.compact :is(th, td) { padding: 0.25em 2em 0.25em 0; }
+.slide-table.dense :is(th, td) { padding-block: 0.3em; }
+.slide-table.pairs th { white-space: nowrap; }
+/* Three charts stand next to each other under the text. The correlation map gets more width than the text. */
+@media (min-width: 992px) { #slide.three .figure { grid-template-columns: repeat(3, minmax(0, 1fr)); } #slide.map { grid-template-columns: minmax(0, 1fr) minmax(0, 2.9fr); } }
+@media (max-width: 767px) { #part { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } }
+.slide-table:not(.plain) td:is(:first-child, :nth-child(3)) { color: var(--strong); font-weight: 700; }
 .scatter { display: block; width: 100%; max-height: 62vh; font-size: 15px; }
 .scatter text { fill: var(--soft); }
 .scatter .axis { fill: var(--strong); font-weight: 700; }
@@ -267,14 +274,38 @@ html[data-bs-theme=dark] .form-select { --bs-form-select-bg-img: url("data:image
 .scatter .same { stroke: var(--edge); stroke-dasharray: 5 4; }
 .scatter circle { fill: var(--blue); fill-opacity: 0.45; }
 .scatter .zero { fill: var(--pen3); fill-opacity: 1; }
-.heat { display: grid; grid-template-columns: auto repeat(var(--n), minmax(2.6em, 1fr)); gap: 1px; min-width: 640px; font-size: calc(var(--size) * 0.72); }
-.heat span { align-self: center; padding-right: 0.6em; color: var(--strong); font-weight: 600; text-align: right; }
-.heat .top { align-self: end; justify-self: center; padding: 0 0 0.5em; writing-mode: vertical-rl; transform: rotate(180deg); text-align: left; }
-.heat i { display: grid; place-items: center; height: 2.35em; background: color-mix(in srgb, var(--hue) var(--part), var(--card)); color: var(--strong); font-style: normal; }
-.heat .dark { color: #ffffff; font-weight: 700; }
+.slide-image { display: block; width: 100%; max-height: 760px; object-fit: contain; background: #ffffff; }
+.deck:fullscreen .slide-image { max-height: 80vh; }
 .deck-foot { display: flex; align-items: center; gap: 1rem; margin-top: calc(var(--size) * 1.5); font-size: calc(var(--size) * 0.875); }
 .deck-foot span:first-child { flex: 1; }
 .deck:fullscreen { --size: clamp(1rem, min(1.35vw, 2.3vh), 2.2rem); min-height: 100vh; padding: calc(var(--size) * 2.25) calc(var(--size) * 3); overflow: auto; border: 0; border-radius: 0; }
+
+/* Title cards: green with black text and white pixels, like the NOVA IMS slides, in both themes */
+.deck.title-card { position: relative; overflow: hidden; background: var(--green); color: #000000; }
+.title-card :is(h2, b) { color: #000000; }
+.title-card #slide { display: flex; flex-direction: column; align-items: start; justify-content: center; }
+.title-card #slide.section { padding-left: 30%; }
+.title-card #slide > :not(.card-pixels), .title-card .deck-foot { position: relative; }
+.card-pixels { position: absolute; top: 0; height: 100%; fill: #ffffff; }
+:is(.cover, .thanks) .card-pixels { right: 0; }
+.section .card-pixels { left: 0; }
+.card-logo { width: calc(var(--size) * 17); height: auto; filter: brightness(0); }
+.section ~ .deck-foot span:first-child { text-align: center; }
+:is(.cover, .thanks) .card-logo { margin-bottom: auto; }
+.section .card-logo { display: none; }
+.card-title :is(h2, b) { display: block; margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: calc(var(--size) * 4); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.card-title p { margin: calc(var(--size) * 0.75) 0 0; font-size: calc(var(--size) * 1.75); }
+.cover .card-title { max-width: 55%; }
+.cover .card-title h2 { font-size: calc(var(--size) * 3.3); }
+/* The last slide is white with green pixels */
+.deck.white-card { background: #ffffff; }
+.white-card .card-pixels { fill: var(--green); }
+.thanks .card-title { margin-bottom: auto; }
+.thanks .card-title h2 { font-size: calc(var(--size) * 5.5); }
+.cover .card-title p { font-weight: 700; }
+.cover ul { margin: auto 0 0; padding: 0; list-style: none; font-size: calc(var(--size) * 1.2); line-height: 1.7; }
+.title-card .btn { --bs-btn-color: #000000; --bs-btn-border-color: #000000; --bs-btn-disabled-color: #000000; --bs-btn-disabled-border-color: #000000; --bs-btn-hover-bg: #000000; --bs-btn-hover-border-color: #000000; }
+@media (max-width: 767px) { .card-pixels { display: none; } .title-card #slide.section { padding-left: 0; } .section ~ .deck-foot span:first-child { text-align: left; } .cover .card-title { max-width: none; } .title-card .card-title :is(h2, b) { font-size: 2.25rem; } .card-logo { width: 220px; } }
 
 /* Smaller buttons keep both controls of the dots on one line */
 .dot-controls { gap: 0.75rem 1rem; }
@@ -334,6 +365,13 @@ html[data-bs-theme=dark] .form-select { --bs-form-select-bg-img: url("data:image
 .low-cell.empty { background: none; box-shadow: inset 0 0 0 1px var(--line); }
 .low-cell.empty small { color: var(--soft); text-align: center; }
 .low-cell.out { opacity: 0.25; }
+/* The B3 heat maps of the Overview page grow with the slide. The outline marks the combinations that need support the most. */
+.low-map.slide-map { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); gap: calc(var(--size) * 0.3); font-size: var(--size); }
+.slide-map .low-side { padding: 0 0.5em 0 0; }
+.slide-map .low-cell { height: calc(var(--size) * 4); }
+.slide-map .low-cell b { font-size: 1.1em; }
+.slide-map .low-cell small { font-size: 0.8em; }
+.slide-map .most { outline: 3px solid var(--strong); outline-offset: -1px; }
 .low-names { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; margin-top: 1.5rem; font-size: 0.9375rem; }
 .low-names h3 { margin: 0 0 0.25rem; font-size: 1rem; }
 .low-names h3 ~ div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.25rem 0; border-top: 1px solid var(--line); }

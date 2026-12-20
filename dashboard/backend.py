@@ -230,6 +230,9 @@ class Dashboard(BaseHTTPRequestHandler):
     files['/nova/logo-white.png'] = ('nova/logo-white.png', 'image/png')
     files['/nova/space-grotesk-700.woff2'] = ('nova/space-grotesk-700.woff2', 'font/woff2')
 
+    # Add the heat map saved from notebook 02.
+    files['/figures/spearman.png'] = ('figures/spearman.png', 'image/png')
+
     def reply(self, content, kind='application/json', status=200):
         # Send a page file as it is, or turn a Python result into JSON.
         body = content if isinstance(content, bytes) else json.dumps(content).encode('utf-8')
@@ -291,7 +294,7 @@ class Dashboard(BaseHTTPRequestHandler):
 def start_server(port=8000):
     # Build the profiles and slides, then listen on this computer only.
     Dashboard.data = profiles.build_data()
-    Dashboard.slides = presentation.build_slides()
+    Dashboard.slides = presentation.build_slides(Dashboard.data)
     return ThreadingHTTPServer(('127.0.0.1', port), Dashboard)
 
 
